@@ -1,7 +1,6 @@
 {
   "projects": {
-    "default": "bluejarddb-b",
-    "bluejarbd": "bluejarddb-b"
+    "default": "apprestaurantebrbc"
   },
   "targets": {},
   "etags": {}

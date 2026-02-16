@@ -1,16 +1,16 @@
 export const environment = {
 
   production: true,
-  firebaseConfig: {
-    apiKey: "AIzaSyBqlL-kYLGe499QJFinT-8nYdxYaTyiHmQ",
-    authDomain: "bluejarddb-b.firebaseapp.com",
-    databaseURL: "https://bluejarddb-b-default-rtdb.firebaseio.com",
-    projectId: "bluejarddb-b",
-    storageBucket: "bluejarddb-b.firebasestorage.app",
-    messagingSenderId: "505750512313",
-    appId: "1:505750512313:web:f70057809a096c71ac7168",
-    measurementId: "G-566QLKBGX2"
-  }
+  firebaseConfig : {
+    apiKey: "AIzaSyB3raKwaqM_VJvVONfqIBhtvyYXo3H1yjc",
+    authDomain: "apprestaurantebrbc.firebaseapp.com",
+    databaseURL: "https://apprestaurantebrbc-default-rtdb.firebaseio.com",
+    projectId: "apprestaurantebrbc",
+    storageBucket: "apprestaurantebrbc.firebasestorage.app",
+    messagingSenderId: "987650942023",
+    appId: "1:987650942023:web:41d8fe042d81bcebd33d62",
+    measurementId: "G-KNSWC825PQ"
+  },
 };
 
 /*
