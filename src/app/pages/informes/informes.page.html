@@ -1,5 +1,5 @@
 
-
+<!--
 <ion-header class="ion-no-border">
   <ion-toolbar style="--background: #f4f1ea;">
     <ion-buttons slot="start">
@@ -142,7 +142,7 @@
           </ion-card>
         </div>
       </div>
-      <!---->
+      
       <div *ngIf="segmentoActivo === 'pedidos'">
         <div class="informe-section">
           <h3 class="section-title">Requerimientos de Insumos</h3>
@@ -192,7 +192,7 @@
 
 
 
-      <!---->
+      
 
       <div *ngIf="segmentoActivo === 'temperaturas'">
         <div class="informe-section">
@@ -262,10 +262,180 @@
 
 <app-footer-brbc></app-footer-brbc>
 
+-->
 
+<ion-header class="ion-no-border">
+  <ion-toolbar style="--background: #f4f1ea;">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" style="color: #1b365d;" text="Volver"></ion-back-button>
+    </ion-buttons>
+    <ion-title style="color: #1b365d; font-weight: 800; text-transform: uppercase;">Informes</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="descargarExcel()" style="--color: #1b365d; font-weight: 700;">
+        <ion-icon slot="start" name="download-outline"></ion-icon>
+        Excel
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
 
+  <ion-toolbar style="--background: #f4f1ea;">
+    <div class="scrollable-segment">
+      <ion-segment [(ngModel)]="segmentoActivo" mode="md" (ionChange)="aplicarFiltro()">
+        <ion-segment-button value="ventas"><ion-label>VENTAS</ion-label></ion-segment-button>
+        <ion-segment-button value="facturas"><ion-label>FACTURAS</ion-label></ion-segment-button>
+        <ion-segment-button value="comedor"><ion-label>COMEDOR</ion-label></ion-segment-button>
+        <ion-segment-button value="temperaturas"><ion-label>TEMPERATURAS</ion-label></ion-segment-button>
+        <ion-segment-button value="pedidos"><ion-label>PEDIDOS</ion-label></ion-segment-button>
+      </ion-segment>
+    </div>
+  </ion-toolbar>
+</ion-header>
 
+<ion-content class="bj-content">
+  <ng-container *ngIf="(authService.userProfile$ | async) as perfil; else loadingTemplate">
+    
+    <div class="ion-padding main-container" *ngIf="perfil.rol === 'admin' || perfil.rol === 'supervisor'; else noAccess">
+      
+      <ion-item lines="none" class="filter-item" style="--background: #fff; border-radius: 15px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+        <ion-icon name="calendar-outline" slot="start" style="color: #1b365d;"></ion-icon>
+        <ion-label style="font-weight: 700; color: #1b365d;">Periodo:</ion-label>
+        <ion-datetime-button datetime="dateFilter"></ion-datetime-button>
+        <ion-modal [keepContentsMounted]="true">
+          <ng-template>
+            <ion-datetime id="dateFilter" presentation="month-year" [(ngModel)]="fechaFiltro" (ionChange)="aplicarFiltro()"></ion-datetime>
+          </ng-template>
+        </ion-modal>
+      </ion-item>
 
+      <div *ngIf="segmentoActivo === 'ventas'">
+        <div class="informe-section">
+          <h3 class="section-title">Análisis de Tendencia</h3>
+          <ion-card class="analysis-card">
+            <ion-card-content><div style="height: 250px; position: relative;"><canvas id="ventasChart"></canvas></div></ion-card-content>
+          </ion-card>
+        </div>
+        <div class="informe-section">
+          <h3 class="section-title">Resumen del Mes</h3>
+          <ion-card class="summary-card-primary">
+            <ion-grid><ion-row>
+              <ion-col size="6"><small>META TOTAL</small><div class="total-monto">${{ totalMetaMensual | number:'1.0-0' }}</div></ion-col>
+              <ion-col size="6"><small>REAL TOTAL</small>
+                <div class="total-monto" [style.color]="totalRealMensual >= totalMetaMensual ? '#2ecc71' : '#e74c3c'">${{ totalRealMensual | number:'1.0-0' }}</div>
+              </ion-col>
+            </ion-row></ion-grid>
+          </ion-card>
+        </div>
+        <div class="informe-section">
+          <h3 class="section-title">Detalle Diario</h3>
+          <ion-card class="informe-card" *ngFor="let v of ventasFiltradas">
+            <ion-card-content>
+              <div class="venta-header"><ion-badge style="--background: #1b365d;">{{ v.fecha }}</ion-badge><div class="monto-diario">${{ v.real | number:'1.0-0' }}</div></div>
+              <ion-grid class="ion-no-padding"><ion-row>
+                <ion-col size="6"><small style="color: #666;">META: ${{ v.meta | number:'1.0-0' }}</small></ion-col>
+                <ion-col size="6" class="ion-text-right"><small [style.color]="v.diferencia >= 0 ? '#2ecc71' : '#e74c3c'" style="font-weight: 600;">DIF: ${{ v.diferencia | number:'1.0-0' }}</small></ion-col>
+              </ion-row></ion-grid>
+            </ion-card-content>
+          </ion-card>
+        </div>
+      </div>
 
+      <div *ngIf="segmentoActivo === 'facturas'">
+        <div class="informe-section">
+          <h3 class="section-title">Resumen de Gastos</h3>
+          <ion-card class="resumen-gastos-card">
+            <ion-grid>
+              <ion-row>
+                <ion-col size="12" class="ion-text-center">
+                  <small>TOTAL BRUTO MENSUAL</small>
+                  <div class="monto-principal">$ {{ resumenFacturas.total | number:'1.0-0' }}</div>
+                  <ion-chip color="primary" mode="ios"><ion-label>{{ resumenFacturas.cantidad }} Facturas</ion-label></ion-chip>
+                </ion-col>
+              </ion-row>
+              <ion-row class="desglose-row">
+                <ion-col size="4"><small>NETO</small><p>$ {{ resumenFacturas.neto | number:'1.0-0' }}</p></ion-col>
+                <ion-col size="4"><small>FLETE</small><p>$ {{ resumenFacturas.flete | number:'1.0-0' }}</p></ion-col>
+                <ion-col size="4"><small>IMPUESTOS</small><p>$ {{ (resumenFacturas.iva + resumenFacturas.otros) | number:'1.0-0' }}</p></ion-col>
+              </ion-row>
+            </ion-grid>
+          </ion-card>
+        </div>
 
-<
+        <div class="informe-section">
+          <h3 class="section-title">Listado de Documentos</h3>
+          <div *ngIf="facturasFiltradas.length === 0" class="ion-text-center ion-padding">
+            <ion-icon name="document-text-outline" style="font-size: 40px; color: #ccc;"></ion-icon>
+            <p style="color: #999;">No hay facturas registradas.</p>
+          </div>
+          <ion-card class="informe-card factura-item" *ngFor="let f of facturasFiltradas" [style.border-left]="'5px solid ' + getColorCentroCosto(f.centroCosto)">
+            <ion-card-content>
+              <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                <div>
+                  <h4 style="margin: 0; font-weight: 800; color: #1b365d;">{{ f.proveedor }}</h4>
+                  <p style="margin: 2px 0; font-size: 0.8rem; color: #666;">{{ f.fechaRecepcion | date:'dd/MM/yyyy' }} | RUT: {{ f.rutEmisor }}</p>
+                </div>
+                <ion-badge [style.--background]="getColorCentroCosto(f.centroCosto)">{{ f.centroCosto | uppercase }}</ion-badge>
+              </div>
+              <div style="margin-top: 10px; display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed #eee; padding-top: 8px;">
+                <span style="font-size: 0.8rem; color: #888;">Neto: ${{ f.valorNeto | number }}</span>
+                <strong style="color: #1b365d; font-size: 1.1rem;">$ {{ f.total | number }}</strong>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </div>
+      </div>
+
+      <div *ngIf="segmentoActivo === 'comedor'">
+        <div class="informe-section"><h3 class="section-title">Flujo de Platos</h3><ion-card class="analysis-card"><ion-card-content><div style="height: 250px;"><canvas id="comedorChart"></canvas></div></ion-card-content></ion-card></div>
+        <div class="informe-section"><h3 class="section-title">Ranking de Existencias</h3><ion-card class="informe-card"><ion-list lines="full">
+          <ion-item *ngFor="let item of totalesExistencias"><ion-label><h2 style="font-weight: 700; color: #1b365d;">{{ item.nombre }}</h2></ion-label><ion-badge slot="end" style="--background: #1b365d;">{{ item.cantidad }}</ion-badge></ion-item>
+        </ion-list></ion-card></div>
+      </div>
+
+      <div *ngIf="segmentoActivo === 'pedidos'">
+        <div class="informe-section"><h3 class="section-title">Requerimientos</h3><ion-accordion-group>
+          <ion-accordion *ngFor="let p of pedidosFiltrados" style="margin-bottom: 10px; border-radius: 15px; overflow: hidden;">
+            <ion-item slot="header" style="--background: #fff;"><ion-label><h2 style="font-weight: 800; color: #1b365d;">{{ p.area }}</h2></ion-label><div slot="end" style="text-align: right;"><ion-badge color="primary">{{ p.fecha }}</ion-badge></div></ion-item>
+            <div slot="content" class="ion-padding" style="background: #fdfdfd;"><ion-list lines="none">
+              <ion-item *ngFor="let item of p.items"><ion-label><b>{{ item.cantidad }}</b> - {{ item.producto }}</ion-label></ion-item>
+            </ion-list></div>
+          </ion-accordion>
+        </ion-accordion-group></div>
+      </div>
+
+      <div *ngIf="segmentoActivo === 'temperaturas'">
+        <div class="informe-section"><h3 class="section-title">Control de Equipos (Cocina)</h3><div class="horizontal-scroll" style="display: flex; overflow-x: auto;">
+          <ion-card class="temp-report-card" *ngFor="let dia of tempsFiltradas.cocina" style="min-width: 280px; margin-right: 15px;">
+            <ion-card-header style="background: #1b365d;"><ion-card-title style="color: white; font-size: 0.9rem; text-align: center;">{{ dia.fecha }}</ion-card-title></ion-card-header>
+            <ion-card-content class="ion-no-padding"><table class="temp-table" style="width: 100%; font-size: 0.8rem;">
+              <thead><tr style="background: #f8f9fa;"><th>Eq.</th><th>07:00</th><th>14:00</th><th>21:00</th></tr></thead>
+              <tbody><tr *ngFor="let eq of $any(dia.equipos) | keyvalue">
+                <td style="padding: 8px; font-weight: bold;">{{ asString(eq.key).substring(0,5) }}</td>
+                <td style="text-align: center;">{{ $any(eq.value)['07:00'] }}°</td>
+                <td style="text-align: center;">{{ $any(eq.value)['14:00'] }}°</td>
+                <td style="text-align: center;">{{ $any(eq.value)['21:00'] }}°</td>
+              </tr></tbody>
+            </table></ion-card-content>
+          </ion-card>
+        </div></div>
+      </div>
+
+    </div>
+
+    <ng-template #noAccess>
+      <div class="ion-text-center ion-padding" style="margin-top: 100px;">
+        <ion-icon name="lock-closed-outline" style="font-size: 80px; color: #1b365d;"></ion-icon>
+        <h2>Acceso Restringido</h2>
+      </div>
+    </ng-template>
+
+  </ng-container>
+</ion-content>
+
+<app-footer-brbc></app-footer-brbc>
+
+<ng-template #loadingTemplate>
+  <div class="ion-text-center ion-padding" style="margin-top: 50px;">
+    <ion-spinner name="crescent" style="color: #1b365d;"></ion-spinner>
+    <p style="color: #1b365d; font-weight: 600;">Cargando datos...</p>
+  </div>
+</ng-template>

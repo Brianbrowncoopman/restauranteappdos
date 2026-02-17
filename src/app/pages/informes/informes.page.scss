@@ -5,6 +5,43 @@ $bj-crema: #f4f1ea;
   --background: #{$bj-crema};
 }
 
+// Navegación con Scroll
+.scrollable-segment {
+  overflow-x: auto;
+  white-space: nowrap;
+  display: block;
+  width: 100%;
+  -webkit-overflow-scrolling: touch;
+  &::-webkit-scrollbar { display: none; } // Oculta barra en Chrome/Safari
+
+  ion-segment {
+    width: auto;
+    display: inline-flex;
+    --background: transparent;
+    
+    ion-segment-button {
+      min-width: 100px;
+      --color: #888;
+      --color-checked: #{$bj-azul};
+      --indicator-color: #{$bj-azul};
+      --indicator-height: 3px;
+      
+      ion-label {
+        font-weight: 700;
+        font-size: 0.85rem;
+        letter-spacing: 0.5px;
+      }
+
+      &.segment-button-checked {
+        ion-label {
+          font-weight: 900;
+          color: $bj-azul;
+        }
+      }
+    }
+  }
+}
+
 .section-title {
   font-size: 0.9rem;
   font-weight: 800;
@@ -13,41 +50,52 @@ $bj-crema: #f4f1ea;
   padding-left: 12px;
   margin: 25px 0 15px 0;
   text-transform: uppercase;
-  letter-spacing: 1px;
+}
+
+// Estilos de la nueva sección de facturas
+.resumen-gastos-card {
+  background: white;
+  border-radius: 20px;
+  padding: 10px;
+  box-shadow: 0 8px 20px rgba($bj-azul, 0.08);
+  border: 1px solid rgba($bj-azul, 0.05);
+
+  small { color: #999; font-weight: 800; font-size: 0.65rem; text-transform: uppercase; }
+  
+  .monto-principal {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: $bj-azul;
+    margin: 5px 0;
+  }
+
+  .desglose-row {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #f0f0f0;
+    text-align: center;
+
+    p { margin: 5px 0; font-weight: 700; color: #444; font-size: 0.95rem; }
+  }
 }
 
 .summary-card-primary {
   background: white;
   border-radius: 16px;
-  border: 1px solid rgba($bj-azul, 0.1);
-  box-shadow: 0 4px 15px rgba($bj-azul, 0.05);
   text-align: center;
-  
-  small { font-weight: 700; color: #adb5bd; letter-spacing: 1px; }
-  .total-monto { font-size: 1.4rem; font-weight: 800; color: $bj-azul; margin-top: 5px; }
-}
-
-.temp-report-card {
-  min-width: 300px;
-  border-radius: 16px;
-  border: none;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-  
-  .temp-table {
-    th { color: #adb5bd; font-weight: 700; font-size: 0.7rem; }
-    .eq-name { color: $bj-azul; font-size: 0.75rem; }
-    .high-temp { color: #e74c3c; font-weight: 800; } // Resalta temperaturas altas
-  }
+  .total-monto { font-size: 1.4rem; font-weight: 800; margin-top: 5px; }
 }
 
 .informe-card {
   border-radius: 12px;
   margin-bottom: 10px;
-  .venta-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 8px;
-    .monto-diario { font-weight: 800; color: $bj-azul; font-size: 1.1rem; }
-  }
+  background: white;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+}
+
+.temp-report-card {
+  border-radius: 15px;
+  overflow: hidden;
+  .temp-table th { padding: 8px; color: #777; font-size: 0.7rem; }
+  .temp-table td { padding: 8px; border-bottom: 1px solid #f0f0f0; }
 }
