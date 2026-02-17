@@ -1,0 +1,95 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="light">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" icon="arrow-back-outline" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title style="font-weight: 800;">Ventas Globales</ion-title>
+    <ion-badge slot="end" color="dark" class="ion-margin-end">
+      <ion-icon name="calendar-outline"></ion-icon>
+      {{ fechaActual }}
+    </ion-badge>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="gray-background">
+  <div *ngIf="cargando" class="ion-text-center" style="margin-top: 50px;">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Cargando información global...</p>
+  </div>
+
+  <div class="ion-padding" *ngIf="!cargando">
+    <h2 class="main-title">Información Global</h2>
+
+    <ion-card class="resumen-card sales">
+      <ion-card-content>
+        <div class="header-info">
+          <ion-icon name="stats-chart-outline" color="dark"></ion-icon>
+          <ion-text color="medium">VENTAS DEL MES (BRUTO)</ion-text>
+        </div>
+        <h1 class="amount">$ {{ ventaTotalAcumulada | number:'1.0-0' }}</h1>
+        <div class="neto-container">
+          <ion-badge color="success" mode="ios">Neto (-19%)</ion-badge>
+          <span class="neto-value">$ {{ valorNetoVentas | number:'1.0-0' }}</span>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="resumen-card expenses">
+      <ion-card-content>
+        <div class="header-info">
+          <ion-icon name="briefcase-outline" color="dark"></ion-icon>
+          <ion-text color="medium">GASTOS EN FACTURAS (TOTAL)</ion-text>
+        </div>
+        <h1 class="amount">$ {{ resumenFacturas.total | number:'1.0-0' }}</h1>
+        
+        <div class="desglose-gastos">
+          <ion-grid class="ion-no-padding">
+            <ion-row>
+              <ion-col size="6">
+                <small>NETO</small>
+                <p>$ {{ resumenFacturas.neto | number:'1.0-0' }}</p>
+              </ion-col>
+              <ion-col size="6">
+                <small>IVA</small>
+                <p>$ {{ resumenFacturas.iva | number:'1.0-0' }}</p>
+              </ion-col>
+              <ion-col size="6">
+                <small>FLETE</small>
+                <p>$ {{ resumenFacturas.flete | number:'1.0-0' }}</p>
+              </ion-col>
+              <ion-col size="6">
+                <small>IMPUESTOS</small>
+                <p>$ {{ resumenFacturas.otrosImpuestos | number:'1.0-0' }}</p>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <h3 class="subsection-title">
+      <ion-icon name="pie-chart-outline"></ion-icon> 
+      Gastos por Centro de Costo
+    </h3>
+
+    <ion-grid class="ion-no-padding">
+      <ion-row>
+        <ion-col size="12" size-md="6" *ngFor="let centro of facturasAgrupadasPorCentro">
+          <ion-card class="centro-card" [style.border-left-color]="centro.color">
+            <ion-card-content>
+              <div class="centro-content">
+                <div class="info">
+                  <span class="name">{{ centro.nombre | uppercase }}</span>
+                  <h2 class="value">$ {{ centro.total | number:'1.0-0' }}</h2>
+                </div>
+                <ion-icon name="chevron-forward-outline" color="medium"></ion-icon>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+</ion-content>
+
+<app-footer-brbc></app-footer-brbc>

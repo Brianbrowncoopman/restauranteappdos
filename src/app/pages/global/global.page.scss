@@ -1,0 +1,80 @@
+.gray-background {
+  --background: #f4f5f8;
+}
+
+.main-title {
+  font-weight: 800;
+  font-size: 1.6rem;
+  color: #1b365d;
+  margin-bottom: 20px;
+}
+
+.subsection-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: #666;
+  margin: 30px 0 15px 5px;
+  ion-icon { font-size: 1.4rem; }
+}
+
+.resumen-card {
+  margin: 0 0 15px 0;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border: none;
+
+  .header-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    ion-text { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.5px; }
+  }
+
+  .amount {
+    margin: 5px 0;
+    font-weight: 800;
+    font-size: 2rem;
+    color: #1b365d;
+  }
+
+  .neto-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #f0f0f0;
+
+    .neto-value { font-weight: 700; color: #2ecc71; font-size: 1rem; }
+  }
+}
+
+.sales { border-left: 6px solid #1b365d; }
+.expenses { border-left: 6px solid #8e8e93; }
+
+.desglose-gastos {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px dashed #ddd;
+  ion-col { padding: 4px 0; }
+  small { font-size: 0.6rem; font-weight: 800; color: #999; display: block; }
+  p { margin: 0; font-weight: 700; color: #1b365d; font-size: 0.9rem; }
+}
+
+.centro-card {
+  margin: 5px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  .centro-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    .info {
+      .name { font-size: 0.6rem; font-weight: 800; color: #999; letter-spacing: 0.8px; }
+      h2 { margin: 2px 0 0 0; font-weight: 700; color: #1b365d; font-size: 1.1rem; }
+    }
+  }
+}

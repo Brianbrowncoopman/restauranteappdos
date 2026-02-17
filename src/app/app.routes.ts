@@ -57,6 +57,10 @@ export const routes: Routes = [
   },  {
     path: 'facturas',
     loadComponent: () => import('./pages/facturas/facturas.page').then( m => m.FacturasPage)
+  },
+  {
+    path: 'global',
+    loadComponent: () => import('./pages/global/global.page').then( m => m.GlobalPage)
   }
 
   

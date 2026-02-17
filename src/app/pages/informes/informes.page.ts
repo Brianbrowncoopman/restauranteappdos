@@ -406,6 +406,8 @@ export class InformesPage implements OnInit {
   facturasFiltradas: any[] = [];
   totalesExistencias: { nombre: string, cantidad: number }[] = [];
 
+  facturasAgrupadasPorCentro: any[] = [];
+
   resumenFacturas = {
     cantidad: 0,
     neto: 0,
@@ -569,6 +571,22 @@ export class InformesPage implements OnInit {
       total: acc.total + (Number(f.total) || 0)
     }), { cantidad: 0, neto: 0, flete: 0, iva: 0, otros: 0, total: 0 });
 
+    
+    /*--*/
+    const grupos = this.facturasFiltradas.reduce((acc, f) => {
+      const centro = f.centroCosto || 'Sin Centro';
+      if (!acc[centro]) {
+        acc[centro] = { nombre: centro, total: 0, cantidad: 0, neto: 0 };
+      }
+      acc[centro].total += (Number(f.total) || 0);
+      acc[centro].neto += (Number(f.valorNeto) || 0);
+      acc[centro].cantidad += 1;
+      return acc;
+    }, {});
+
+    this.facturasAgrupadasPorCentro = Object.values(grupos).sort((a: any, b: any) => b.total - a.total);
+
+    /*-----*/ 
     this.totalMetaMensual = this.ventasFiltradas.reduce((acc, v) => acc + (Number(v.meta) || 0), 0);
     this.totalRealMensual = this.ventasFiltradas.reduce((acc, v) => acc + (Number(v.real) || 0), 0);
     this.diferenciaMensual = this.totalRealMensual - this.totalMetaMensual;
