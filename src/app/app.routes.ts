@@ -54,6 +54,10 @@ export const routes: Routes = [
   {
     path: 'temp-bodega',
     loadComponent: () => import('./pages/temp-bodega/temp-bodega.page').then( m => m.TempBodegaPage)
+  },  {
+    path: 'facturas',
+    loadComponent: () => import('./pages/facturas/facturas.page').then( m => m.FacturasPage)
   }
+
   
 ];
