@@ -3,7 +3,7 @@ import { Auth, signOut, user } from '@angular/fire/auth';
 import { Database, ref, objectVal } from '@angular/fire/database';
 import { Observable, of, switchMap } from 'rxjs';
 import { Router } from '@angular/router'; // <--- Importante
-
+import { firstValueFrom } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -26,6 +26,10 @@ export class AuthService {
         }
       })
     );
+  }
+
+  async getProfile() {
+    return await firstValueFrom(this.userProfile$);
   }
 
   async logout() {

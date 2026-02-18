@@ -61,6 +61,10 @@ export const routes: Routes = [
   {
     path: 'global',
     loadComponent: () => import('./pages/global/global.page').then( m => m.GlobalPage)
+  },
+  {
+    path: 'inventario',
+    loadComponent: () => import('./pages/inventario/inventario.page').then( m => m.InventarioPage)
   }
 
   

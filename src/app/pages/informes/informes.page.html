@@ -169,7 +169,7 @@
 
 
 
-
+      <!--
       <div *ngIf="segmentoActivo === 'pedidos'">
         <div class="informe-section"><h3 class="section-title">Requerimientos</h3><ion-accordion-group>
           <ion-accordion *ngFor="let p of pedidosFiltrados" style="margin-bottom: 10px; border-radius: 15px; overflow: hidden;">
@@ -180,7 +180,51 @@
           </ion-accordion>
         </ion-accordion-group></div>
       </div>
+      -->
+      <div *ngIf="segmentoActivo === 'pedidos'">
+        <div class="informe-section">
+          <h3 class="section-title">Requerimientos de Bodega</h3>
+          
+          <div *ngIf="pedidosFiltrados.length === 0" class="ion-text-center ion-padding">
+            <ion-icon name="cart-outline" style="font-size: 48px; color: #ccc;"></ion-icon>
+            <p style="color: #999;">No hay pedidos en este periodo.</p>
+          </div>
 
+          <ion-accordion-group>
+            <ion-accordion *ngFor="let p of pedidosFiltrados" style="margin-bottom: 12px; border: 1px solid #eee; border-radius: 12px; overflow: hidden;">
+              <ion-item slot="header" style="--background: #fff;">
+                <ion-icon name="business-outline" slot="start" color="primary"></ion-icon>
+                <ion-label>
+                  <h2 style="font-weight: 800; color: #1b365d; text-transform: uppercase;">{{ p.area }}</h2>
+                  <p style="font-size: 0.8rem;">Hora: {{ p.hora }}</p>
+                </ion-label>
+                <div slot="end" style="text-align: right; margin-right: 10px;">
+                  <ion-badge color="light" style="display: block; margin-bottom: 4px;">{{ p.fecha }}</ion-badge>
+                  <ion-badge [color]="p.estado === 'pendiente' ? 'warning' : 'success'" mode="ios" style="font-size: 0.6rem;">
+                    {{ p.estado | uppercase }}
+                  </ion-badge>
+                </div>
+              </ion-item>
+
+              <div slot="content" class="ion-padding" style="background: #fafafa;">
+                <h4 style="font-size: 0.9rem; font-weight: 700; color: #666; border-bottom: 1px solid #ddd; padding-bottom: 5px;">Detalle del Pedido:</h4>
+                <ion-list lines="full" style="background: transparent;">
+                  <ion-item *ngFor="let item of p.items" style="--background: transparent; --padding-start: 0;">
+                    <ion-label>
+                      <span style="font-weight: 800; color: #1b365d; font-size: 1.1rem;">{{ item.cantidad }}</span> 
+                      <span style="margin-left: 10px; color: #444;">{{ item.producto }}</span>
+                    </ion-label>
+                  </ion-item>
+                </ion-list>
+                
+                <div *ngIf="p.observaciones" style="margin-top: 10px; font-style: italic; color: #888; font-size: 0.85rem;">
+                  <b>Obs:</b> {{ p.observaciones }}
+                </div>
+              </div>
+            </ion-accordion>
+          </ion-accordion-group>
+        </div>
+      </div>
 
 
 
@@ -191,21 +235,52 @@
 
 
       <div *ngIf="segmentoActivo === 'temperaturas'">
-        <div class="informe-section"><h3 class="section-title">Control de Equipos (Cocina)</h3><div class="horizontal-scroll" style="display: flex; overflow-x: auto;">
-          <ion-card class="temp-report-card" *ngFor="let dia of tempsFiltradas.cocina" style="min-width: 280px; margin-right: 15px;">
-            <ion-card-header style="background: #1b365d;"><ion-card-title style="color: white; font-size: 0.9rem; text-align: center;">{{ dia.fecha }}</ion-card-title></ion-card-header>
-            <ion-card-content class="ion-no-padding"><table class="temp-table" style="width: 100%; font-size: 0.8rem;">
-              <thead><tr style="background: #f8f9fa;"><th>Eq.</th><th>07:00</th><th>14:00</th><th>21:00</th></tr></thead>
-              <tbody><tr *ngFor="let eq of $any(dia.equipos) | keyvalue">
-                <td style="padding: 8px; font-weight: bold;">{{ asString(eq.key).substring(0,5) }}</td>
-                <td style="text-align: center;">{{ $any(eq.value)['07:00'] }}°</td>
-                <td style="text-align: center;">{{ $any(eq.value)['14:00'] }}°</td>
-                <td style="text-align: center;">{{ $any(eq.value)['21:00'] }}°</td>
-              </tr></tbody>
-            </table></ion-card-content>
-          </ion-card>
-        </div></div>
+        <div class="informe-section" *ngFor="let area of ['cocina', 'bodega', 'comedor']">
+          
+          <h3 class="section-title" style="text-transform: capitalize;">
+            Control de Equipos ({{ area }})
+          </h3>
+
+          <div *ngIf="tempsFiltradas[area].length === 0" class="ion-text-center ion-padding">
+            <p style="color: #999; font-size: 0.8rem;">Sin registros en {{ area }} para este periodo.</p>
+          </div>
+
+          <div class="horizontal-scroll" style="display: flex; overflow-x: auto; padding-bottom: 10px;">
+            <ion-card class="temp-report-card" *ngFor="let dia of tempsFiltradas[area]" style="min-width: 280px; margin-right: 15px;">
+              <ion-card-header style="background: #1b365d;">
+                <ion-card-title style="color: white; font-size: 0.9rem; text-align: center;">{{ dia.fecha }}</ion-card-title>
+              </ion-card-header>
+              
+              <ion-card-content class="ion-no-padding">
+                <table class="temp-table" style="width: 100%; font-size: 0.8rem;">
+                  <thead>
+                    <tr style="background: #f8f9fa;">
+                      <th style="padding: 8px; text-align: left;">Eq.</th>
+                      <th>07:00</th>
+                      <th>14:00</th>
+                      <th>21:00</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let eq of $any(dia.equipos) | keyvalue">
+                      <td style="padding: 8px; font-weight: bold; border-bottom: 1px solid #eee;">
+                        {{ asString(eq.key).substring(0,10) }}
+                      </td>
+                      <td style="text-align: center; border-bottom: 1px solid #eee;">{{ $any(eq.value)['07:00'] }}°</td>
+                      <td style="text-align: center; border-bottom: 1px solid #eee;">{{ $any(eq.value)['14:00'] }}°</td>
+                      <td style="text-align: center; border-bottom: 1px solid #eee;">{{ $any(eq.value)['21:00'] }}°</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </ion-card-content>
+            </ion-card>
+          </div>
+        </div>
       </div>
+
+
+
+
 
     </div>
 

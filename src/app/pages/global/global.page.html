@@ -67,6 +67,102 @@
       </ion-card-content>
     </ion-card>
 
+    <!--<ion-card class="resumen-card inventory" style="border-left: 5px solid #9b59b6;">
+      <ion-card-content>
+        <div class="header-info">
+          <ion-icon name="clipboard-outline" style="color: #9b59b6;"></ion-icon>
+          <ion-text color="medium">GESTIÓN DE COSTOS</ion-text>
+        </div>
+
+        <ion-item lines="none" class="input-item">
+          <ion-label position="stacked">VALOR INVENTARIO FINAL (NETO)</ion-label>
+          <ion-input 
+            type="number" 
+            [(ngModel)]="valorInventario" 
+            placeholder="Ingrese valor $">
+            <div slot="label">$</div>
+          </ion-input>
+        </ion-item>
+
+        <div class="costo-resultado">
+          <ion-grid>
+            <ion-row class="ion-align-items-center">
+              <ion-col size="7">
+                <small>COSTO CONSUMO REAL</small>
+                <h2 style="margin:0; font-weight: 800; color: #1b365d;">
+                  $ {{ costoConsumo | number:'1.0-0' }}
+                </h2>
+              </ion-col>
+              <ion-col size="5" class="ion-text-right">
+                <div [class]="porcentajeCosto > 35 ? 'badge-p-danger' : 'badge-p-success'">
+                  {{ porcentajeCosto | number:'1.1-1' }}%
+                </div>
+                <small style="font-size: 0.6rem; color: #888;">SOBRE VENTA</small>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </div>
+      </ion-card-content>
+    </ion-card>-->
+
+    <ion-card class="resumen-card inventory" style="border-left: 5px solid #9b59b6;">
+      <ion-card-content>
+        <div class="header-info">
+          <ion-icon name="clipboard-outline" style="color: #9b59b6;"></ion-icon>
+          <ion-text color="medium">GESTIÓN DE COSTOS</ion-text>
+        </div>
+
+        <ion-grid class="ion-no-padding">
+          <ion-row>
+            <ion-col size="6">
+              <ion-item lines="none" class="input-item">
+                <ion-label position="stacked">INV. INICIAL</ion-label>
+                <ion-input 
+                  type="number" 
+                  [(ngModel)]="valorInventarioInicial" 
+                  (ionInput)="actualizarCalculos()"
+                  [debounce]="0"
+                  placeholder="0">
+                </ion-input>
+              </ion-item>
+            </ion-col>
+            <ion-col size="6">
+              <ion-item lines="none" class="input-item">
+                <ion-label position="stacked">INV. FINAL</ion-label>
+                <ion-input 
+                  type="number" 
+                  [(ngModel)]="valorInventarioFinal" 
+                  (ionInput)="actualizarCalculos()"
+                  [debounce]="0"
+                  placeholder="0">
+                </ion-input>
+              </ion-item>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+
+        <div class="costo-resultado" style="margin-top: 15px; border-top: 1px dashed #ccc; padding-top: 10px;">
+          <ion-grid>
+            <ion-row class="ion-align-items-center">
+              <ion-col size="7">
+                <small>COSTO CONSUMO REAL</small>
+                <h2 style="margin:0; font-weight: 800; color: #1b365d;">
+                  $ {{ costoConsumo | number:'1.0-0' }}
+                </h2>
+              </ion-col>
+              <ion-col size="5" class="ion-text-right">
+                <div [class]="porcentajeCosto > 35 ? 'badge-p-danger' : 'badge-p-success'">
+                  {{ porcentajeCosto | number:'1.1-1' }}%
+                </div>
+                <small style="font-size: 0.6rem; color: #888; display: block;">SOBRE VENTA</small>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </div>
+      </ion-card-content>
+    </ion-card>
+    
+
     <h3 class="subsection-title">
       <ion-icon name="pie-chart-outline"></ion-icon> 
       Gastos por Centro de Costo

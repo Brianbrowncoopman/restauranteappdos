@@ -78,3 +78,60 @@
     }
   }
 }
+
+.inventory {
+  background: #fdfaff !important;
+  
+  .input-item {
+    --background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    margin: 10px 0;
+    --padding-start: 10px;
+  }
+
+  .badge-p-success {
+    background: #2ecc71;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-weight: 800;
+    display: inline-block;
+  }
+
+  .badge-p-danger {
+    background: #e74c3c;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-weight: 800;
+    display: inline-block;
+  }
+}
+
+.costo-resultado {
+  margin-top: 15px;
+  padding-top: 10px;
+  border-top: 1px dashed #ccc;
+}
+
+.small-input {
+  margin: 5px !important;
+  --padding-start: 8px;
+  ion-label { font-size: 0.65rem !important; }
+  ion-input { font-size: 0.9rem !important; font-weight: 700; }
+}
+
+.formula-info {
+  text-align: center;
+  margin-bottom: 8px;
+  small {
+    font-size: 0.6rem;
+    color: #aaa;
+    background: #f0f0f0;
+    padding: 2px 8px;
+    border-radius: 10px;
+  }
+}
+
+// ... (tus otros estilos se mantienen)

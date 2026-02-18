@@ -1,10 +1,11 @@
 import { Component, OnInit, inject, EnvironmentInjector, runInInjectionContext } from '@angular/core';
 import { CommonModule, DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router'; // Añade este import
 import { 
   IonContent, IonHeader, IonTitle, IonToolbar, IonBadge, IonIcon, 
   IonButtons, IonBackButton, IonGrid, IonRow, IonCol, IonText, 
-  IonSpinner, IonCard, IonCardContent 
+  IonSpinner, IonCard, IonCardContent, IonItem, IonLabel, IonInput
 } from '@ionic/angular/standalone';
 import { FooterBrbcComponent } from 'src/app/componets/footer-brbc/footer-brbc.component';
 import { Database, ref, get } from '@angular/fire/database';
@@ -12,8 +13,7 @@ import { AuthService } from '../../services/auth';
 import { addIcons } from 'ionicons';
 import { 
   calendarOutline, arrowBackOutline, statsChartOutline, 
-  briefcaseOutline, pieChartOutline, chevronForwardOutline 
-} from 'ionicons/icons';
+  briefcaseOutline, pieChartOutline, chevronForwardOutline, clipboardOutline } from 'ionicons/icons';
 
 @Component({
   selector: 'app-global',
@@ -24,14 +24,18 @@ import {
   imports: [
     IonContent, IonHeader, IonTitle, IonToolbar, IonBadge, IonIcon, 
     IonButtons, IonBackButton, IonGrid, IonRow, IonCol, IonText, 
-    IonSpinner, IonCard, IonCardContent,
-    CommonModule, FormsModule, DecimalPipe, FooterBrbcComponent
+    IonSpinner, IonCard, IonCardContent, IonItem, IonInput,
+    CommonModule, FormsModule, DecimalPipe, FooterBrbcComponent, IonLabel
   ]
 })
 export class GlobalPage implements OnInit {
   public authService = inject(AuthService);
   private database: Database = inject(Database);
   private injector = inject(EnvironmentInjector);
+  private router = inject(Router);
+
+  valorInventarioInicial: number = 0; // Lo que había al empezar
+  valorInventarioFinal: number = 0;
 
   fechaActual: string = '';
   cargando: boolean = true;
@@ -51,22 +55,65 @@ export class GlobalPage implements OnInit {
   facturasAgrupadasPorCentro: any[] = [];
 
   constructor() { 
-    addIcons({ 
-      calendarOutline, arrowBackOutline, statsChartOutline, 
-      briefcaseOutline, pieChartOutline, chevronForwardOutline 
-    });
+    addIcons({calendarOutline,statsChartOutline,briefcaseOutline,clipboardOutline,pieChartOutline,chevronForwardOutline,arrowBackOutline});
   }
 
-  ngOnInit() {
-    const hoy = new Date();
-    this.fechaActual = hoy.toLocaleDateString('es-ES', { 
-      day: '2-digit', month: '2-digit', year: 'numeric' 
-    });
+  async ngOnInit() {
+      // 1. Verificación de Seguridad Inmediata
+      const perfil = await this.authService.getProfile();
+      
+      if (!perfil || perfil.rol !== 'admin') {
+        console.error('ACCESO DENEGADO: No eres administrador');
+        this.router.navigate(['/home']); // Expulsar al Home
+        return; // Detener la ejecución
+      }
+
+      // 2. Si es admin, cargar el resto de la página
+      const hoy = new Date();
+      this.fechaActual = hoy.toLocaleDateString('es-ES', { 
+        day: '2-digit', month: '2-digit', year: 'numeric' 
+      });
+      
+      runInInjectionContext(this.injector, () => {
+        this.cargarDatosGlobales();
+      });
+    }
+  
+
+  async verificarAcceso() {
+    // Obtenemos el perfil del usuario logueado
+    const perfil = await this.authService.getProfile();
     
-    runInInjectionContext(this.injector, () => {
-      this.cargarDatosGlobales();
-    });
+    // Si no existe o el rol no es admin, lo redirigimos
+    if (!perfil || perfil.rol !== 'admin') {
+      console.warn('Acceso denegado: Se requiere rol de administrador');
+      this.router.navigate(['/home']); 
+    }
   }
+
+  actualizarCalculos() {
+    // Esta función puede estar vacía, su único fin es disparar 
+    // la detección de cambios de Angular cuando el usuario escribe.
+    console.log('Calculando con:', this.valorInventarioInicial, this.valorInventarioFinal);
+  }
+
+  get valorNetoVentas() {
+    return (this.ventaTotalAcumulada || 0) / 1.19;
+  }
+
+  get costoConsumo() {
+    const comprasNetas = this.resumenFacturas.neto || 0;
+    // Usamos Number() para asegurar que no concatene como texto
+    const costo = (Number(this.valorInventarioInicial) + comprasNetas) - Number(this.valorInventarioFinal);
+    return costo > 0 ? costo : 0;
+  }
+
+  get porcentajeCosto() {
+    const vNeta = this.valorNetoVentas;
+    if (vNeta <= 0) return 0;
+    return (this.costoConsumo / vNeta) * 100;
+  }
+
 
   async cargarDatosGlobales() {
     this.cargando = true;
@@ -135,10 +182,7 @@ export class GlobalPage implements OnInit {
     }
   }
 
-  get valorNetoVentas() {
-    return this.ventaTotalAcumulada / 1.19;
-  }
-
+  
   getColorCentroCosto(centro: string): string {
     switch (centro?.toLowerCase()) {
       case 'cocina': return '#e74c3c'; 

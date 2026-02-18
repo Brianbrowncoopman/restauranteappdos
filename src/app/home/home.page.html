@@ -82,13 +82,36 @@
     </ion-col>
 
     <ion-col size="6">
-      <ion-card class="menu-card" (click)="navegar('global')">
+      <!--<ion-card class="menu-card" (click)="navegar('global')">
+        <div class="card-icon-wrapper bj-gris">
+          <ion-icon name="cart-outline"></ion-icon>
+        </div>
+        <ion-button *ngIf="authService.userRole === 'admin'" routerLink="/global">
+          Ventas Globales
+        </ion-button>
+      </ion-card>-->
+      <ion-card *ngIf="(authService.userProfile$ | async)?.rol === 'admin'" routerLink="/global">
+        <ion-card-content>
+          <ion-icon name="analytics-outline"></ion-icon>
+          <ion-label>Ventas Globales</ion-label>
+        </ion-card-content>
+      </ion-card>
+    </ion-col>
+    
+    <ion-col size="6">
+      <!--<ion-card class="menu-card" (click)="navegar('inventario')">
         <div class="card-icon-wrapper bj-gris">
           <ion-icon name="cart-outline"></ion-icon>
         </div>
         <ion-card-header>
-          <ion-card-title>Global</ion-card-title>
-        </ion-card-header>
+          <ion-card-title>Inventario</ion-card-title>
+        </ion-card-header>-->
+        <ion-card *ngIf="(authService.userProfile$ | async)?.rol === 'admin'" routerLink="/inventario">
+          <ion-card-content>
+            <ion-icon name="clipboard-outline"></ion-icon>
+            <ion-label>Inventario</ion-label>
+          </ion-card-content>
+        </ion-card>
       </ion-card>
     </ion-col>
 
