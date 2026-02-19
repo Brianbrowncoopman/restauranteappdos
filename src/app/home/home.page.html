@@ -12,50 +12,20 @@
     <h1>Panel de Control</h1>
     <p>Gestión del establecimiento</p>
   </div>
+  
+
+
+
 
   <ion-grid>
-  <ion-row>
+  <ion-row *ngIf="(authService.userProfile$ | async) as perfil">
+    
     <ion-col size="6">
       <ion-card class="menu-card" (click)="navegar('comedor')">
         <div class="card-icon-wrapper bj-azul">
           <ion-icon name="restaurant-outline"></ion-icon>
         </div>
-        <ion-card-header>
-          <ion-card-title>Comedor</ion-card-title>
-        </ion-card-header>
-      </ion-card>
-    </ion-col>
-
-    <ion-col size="6">
-      <ion-card class="menu-card" (click)="navegar('venta-dia')">
-        <div class="card-icon-wrapper bj-verde">
-          <ion-icon name="cash-outline"></ion-icon>
-        </div>
-        <ion-card-header>
-          <ion-card-title>Venta del Día</ion-card-title>
-        </ion-card-header>
-      </ion-card>
-    </ion-col>
-
-    <ion-col size="6">
-      <ion-card class="menu-card" (click)="navegar('control-temperatura')">
-        <div class="card-icon-wrapper bj-rojo">
-          <ion-icon name="thermometer-outline"></ion-icon>
-        </div>
-        <ion-card-header>
-          <ion-card-title>Temperaturas</ion-card-title>
-        </ion-card-header>
-      </ion-card>
-    </ion-col>
-
-    <ion-col size="6">
-      <ion-card class="menu-card" (click)="navegar('informes')">
-        <div class="card-icon-wrapper bj-gris">
-          <ion-icon name="stats-chart-outline"></ion-icon>
-        </div>
-        <ion-card-header>
-          <ion-card-title>Informes</ion-card-title>
-        </ion-card-header>
+        <ion-card-header><ion-card-title>Comedor</ion-card-title></ion-card-header>
       </ion-card>
     </ion-col>
 
@@ -64,67 +34,68 @@
         <div class="card-icon-wrapper bj-morado">
           <ion-icon name="cart-outline"></ion-icon>
         </div>
-        <ion-card-header>
-          <ion-card-title>Pedidos</ion-card-title>
-        </ion-card-header>
+        <ion-card-header><ion-card-title>Pedidos</ion-card-title></ion-card-header>
       </ion-card>
     </ion-col>
 
-    <ion-col size="6">
-      <ion-card class="menu-card" (click)="navegar('facturas')">
-        <div class="card-icon-wrapper bj-morado">
-          <ion-icon name="cart-outline"></ion-icon>
+    <ion-col size="6" *ngIf="perfil.rol === 'admin' || perfil.rol === 'venta'">
+      <ion-card class="menu-card" (click)="navegar('venta-dia')">
+        <div class="card-icon-wrapper bj-verde">
+          <ion-icon name="cash-outline"></ion-icon>
         </div>
-        <ion-card-header>
-          <ion-card-title>Facturas</ion-card-title>
-        </ion-card-header>
+        <ion-card-header><ion-card-title>Venta del Día</ion-card-title></ion-card-header>
       </ion-card>
     </ion-col>
 
-    <ion-col size="6">
-      <!--<ion-card class="menu-card" (click)="navegar('global')">
-        <div class="card-icon-wrapper bj-gris">
-          <ion-icon name="cart-outline"></ion-icon>
+    <ion-col size="6" *ngIf="perfil.rol === 'admin' || perfil.rol === 'cocina'">
+      <ion-card class="menu-card" (click)="navegar('control-temperatura')">
+        <div class="card-icon-wrapper bj-rojo">
+          <ion-icon name="thermometer-outline"></ion-icon>
         </div>
-        <ion-button *ngIf="authService.userRole === 'admin'" routerLink="/global">
-          Ventas Globales
-        </ion-button>
-      </ion-card>-->
-      <ion-card *ngIf="(authService.userProfile$ | async)?.rol === 'admin'" routerLink="/global">
-        <ion-card-content>
-          <ion-icon name="analytics-outline"></ion-icon>
-          <ion-label>Ventas Globales</ion-label>
-        </ion-card-content>
+        <ion-card-header><ion-card-title>Temperaturas</ion-card-title></ion-card-header>
       </ion-card>
     </ion-col>
-    
-    <ion-col size="6">
-      <!--<ion-card class="menu-card" (click)="navegar('inventario')">
-        <div class="card-icon-wrapper bj-gris">
-          <ion-icon name="cart-outline"></ion-icon>
-        </div>
-        <ion-card-header>
-          <ion-card-title>Inventario</ion-card-title>
-        </ion-card-header>-->
-        <ion-card *ngIf="(authService.userProfile$ | async)?.rol === 'admin'" routerLink="/inventario">
-          <ion-card-content>
-            <ion-icon name="clipboard-outline"></ion-icon>
-            <ion-label>Inventario</ion-label>
-          </ion-card-content>
+
+    <ng-container *ngIf="perfil.rol === 'admin'">
+      <ion-col size="6">
+        <ion-card class="menu-card" (click)="navegar('facturas')">
+          <div class="card-icon-wrapper bj-morado">
+            <ion-icon name="document-text-outline"></ion-icon>
+          </div>
+          <ion-card-header><ion-card-title>Facturas</ion-card-title></ion-card-header>
         </ion-card>
-      </ion-card>
-    </ion-col>
+      </ion-col>
 
-    <!--<ion-col size="6">
-      <ion-card class="menu-card" (click)="navegar('control-productos')">
-        <div class="card-icon-wrapper bj-celeste">
-          <ion-icon name="cube-outline"></ion-icon>
-        </div>
-        <ion-card-header>
-          <ion-card-title>Productos</ion-card-title>
-        </ion-card-header>
-      </ion-card>
-    </ion-col>-->
+      <ion-col size="6">
+        <ion-card class="menu-card" (click)="navegar('global')">
+          <div class="card-icon-wrapper bj-gris">
+            <ion-icon name="analytics-outline"></ion-icon>
+          </div>
+          <ion-card-header><ion-card-title>Global</ion-card-title></ion-card-header>
+        </ion-card>
+      </ion-col>
+
+      <ion-col size="6">
+        <ion-col size="12" class="ion-no-padding">
+          <ion-card class="menu-card" (click)="navegar('inventario')">
+            <div class="card-icon-wrapper bj-celeste" style="background: #9b59b6;">
+              <ion-icon name="clipboard-outline" style="color: white;"></ion-icon>
+            </div>
+            <ion-card-header><ion-card-title>Inventario</ion-card-title></ion-card-header>
+          </ion-card>
+        </ion-col>
+      </ion-col>
+      
+      <ion-col size="6">
+        <ion-card class="menu-card" (click)="navegar('informes')">
+          <div class="card-icon-wrapper bj-gris">
+            <ion-icon name="stats-chart-outline"></ion-icon>
+          </div>
+          <ion-card-header><ion-card-title>Informes</ion-card-title></ion-card-header>
+        </ion-card>
+      </ion-col>
+    </ng-container>
+
   </ion-row>
 </ion-grid>
 

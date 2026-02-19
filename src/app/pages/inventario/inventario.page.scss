@@ -53,3 +53,35 @@
     margin-bottom: 5px;
   }
 }
+
+ion-segment {
+  --background: #fff;
+  margin: 10px 0;
+}
+
+.historial-list {
+  background: transparent;
+  ion-item {
+    --background: white;
+    margin-bottom: 8px;
+    border-radius: 12px;
+    --border-style: none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  }
+}
+
+// Ajuste para que el FAB solo estorbe en la toma
+ion-fab {
+  margin-bottom: 60px;
+}
+
+/* Estilos extra para el detalle */
+.header-detalle {
+  border-left: 4px solid #1b365d;
+  padding-left: 15px;
+}
+
+.excel-body .excel-row {
+  min-height: 45px;
+  font-size: 0.9rem;
+}

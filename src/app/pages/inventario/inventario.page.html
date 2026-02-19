@@ -4,67 +4,92 @@
       <ion-back-button defaultHref="/home" style="color: #1b365d;"></ion-back-button>
     </ion-buttons>
     <ion-title style="font-weight: 800; color: #1b365d;">INVENTARIO</ion-title>
-    <ion-buttons slot="end">
-      <ion-datetime-button datetime="datetime-inv"></ion-datetime-button>
-    </ion-buttons>
+  </ion-toolbar>
+
+  <ion-toolbar color="light" style="--background: #f4f1ea;">
+    <ion-segment [(ngModel)]="segmentoActual" mode="ios">
+      <ion-segment-button value="toma">
+        <ion-icon name="create-outline"></ion-icon>
+        <ion-label>Toma</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="historial">
+        <ion-icon name="list-outline"></ion-icon>
+        <ion-label>Historial</ion-label>
+      </ion-segment-button>
+    </ion-segment>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
-  
-  <ion-grid class="excel-header">
-    <ion-row>
-      <ion-col size="4">PRODUCTO</ion-col>
-      <ion-col size="2">CANT.</ion-col>
-      <ion-col size="3">VALOR U.</ion-col>
-      <ion-col size="3">TOTAL</ion-col>
-    </ion-row>
-  </ion-grid>
 
-  <ion-grid class="excel-body">
-    <ion-row *ngFor="let item of items; let i = index" class="excel-row">
-      <ion-col size="4">
-        <ion-input [(ngModel)]="item.nombre" placeholder="Nombre..."></ion-input>
-      </ion-col>
+  <div *ngIf="segmentoActual === 'toma'">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+      <h6 style="color: #1b365d; font-weight: 700; margin: 0;">Nueva Entrada</h6>
+      <ion-datetime-button datetime="datetime-inv"></ion-datetime-button>
+    </div>
 
-      <ion-col size="2">
-        <ion-input 
-          type="number" 
-          [(ngModel)]="item.cantidad" 
-          (ionFocus)="clearZero(item, 'cantidad')"
-          (ionBlur)="setZero(item, 'cantidad')"
-          placeholder="0">
-        </ion-input>
-      </ion-col>
+    <ion-grid class="excel-header">
+      <ion-row>
+        <ion-col size="4">PRODUCTO</ion-col>
+        <ion-col size="2">CANT.</ion-col>
+        <ion-col size="3">VALOR U.</ion-col>
+        <ion-col size="3">TOTAL</ion-col>
+      </ion-row>
+    </ion-grid>
 
-      <ion-col size="3">
-        <ion-input 
-          type="number" 
-          [(ngModel)]="item.valorUnitario"
-          (ionFocus)="clearZero(item, 'valorUnitario')"
-          (ionBlur)="setZero(item, 'valorUnitario')"
-          placeholder="0">
-          <div slot="start" style="font-size: 0.8rem; margin-right: 2px; color: #666;">$</div>
-        </ion-input>
-      </ion-col>
+    <ion-grid class="excel-body">
+      <ion-row *ngFor="let item of items; let i = index" class="excel-row">
+        <ion-col size="4"><ion-input [(ngModel)]="item.nombre" placeholder="Nombre..."></ion-input></ion-col>
+        <ion-col size="2">
+          <ion-input type="number" [(ngModel)]="item.cantidad" (ionFocus)="clearZero(item, 'cantidad')" (ionBlur)="setZero(item, 'cantidad')"></ion-input>
+        </ion-col>
+        <ion-col size="3">
+          <ion-input type="number" [(ngModel)]="item.valorUnitario" (ionFocus)="clearZero(item, 'valorUnitario')" (ionBlur)="setZero(item, 'valorUnitario')">
+            <div slot="start" style="font-size: 0.7rem; margin-right: 2px;">$</div>
+          </ion-input>
+        </ion-col>
+        <ion-col size="3" class="total-col">
+          <span>{{ (item.cantidad * item.valorUnitario) | number:'1.0-0' }}</span>
+          <ion-button fill="clear" color="danger" (click)="eliminarFila(i)" class="btn-delete">
+            <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+          </ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
 
-      <ion-col size="3" class="total-col">
-        <span>{{ (item.cantidad * item.valorUnitario) | number:'1.0-0' }}</span>
-        <ion-button fill="clear" color="danger" (click)="eliminarFila(i)" class="btn-delete">
-          <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
-        </ion-button>
-      </ion-col>
-    </ion-row>
-  </ion-grid>
+    <ion-button expand="block" fill="clear" (click)="agregarFila()" style="--color: #1b365d; font-weight: 700;">
+      <ion-icon name="add-outline" slot="start"></ion-icon> Añadir Producto
+    </ion-button>
 
-  <ion-button expand="block" fill="clear" (click)="agregarFila()" style="--color: #1b365d; font-weight: 700;">
-    <ion-icon name="add-outline" slot="start"></ion-icon>
-    Añadir Producto
-  </ion-button>
+    <div class="footer-total">
+      <p>TOTAL VALORIZADO</p>
+      <h1>$ {{ totalInventario | number:'1.0-0' }}</h1>
+    </div>
 
-  <div class="footer-total">
-    <p>TOTAL VALORIZADO</p>
-    <h1>$ {{ totalInventario | number:'1.0-0' }}</h1>
+    <ion-fab vertical="bottom" horizontal="end" slot="fixed" style="margin-bottom: 50px;">
+      <ion-fab-button color="success" (click)="guardarInventario()">
+        <ion-icon name="save-outline"></ion-icon>
+      </ion-fab-button>
+    </ion-fab>
+  </div>
+
+  <div *ngIf="segmentoActual === 'historial'">
+    <ion-list lines="full" class="historial-list">
+      <ion-item *ngFor="let inv of historialInventarios" (click)="verDetalle(inv)" button>
+        <ion-label>
+          <h2 style="font-weight: 800; color: #1b365d;">Toma: {{ inv.fechaToma | date:'dd/MM/yyyy' }}</h2>
+          <p>Registro: {{ inv.ultimaActualizacion | date:'HH:mm' }} hrs</p>
+        </ion-label>
+        <ion-note slot="end" color="success" style="font-weight: 800; font-size: 1rem;">
+          $ {{ inv.totalNeto | number:'1.0-0' }}
+        </ion-note>
+        <ion-icon name="chevron-forward-outline" slot="end" size="small"></ion-icon>
+      </ion-item>
+    </ion-list>
+    
+    <div *ngIf="historialInventarios.length === 0" class="ion-text-center ion-padding">
+      <p>No hay inventarios registrados.</p>
+    </div>
   </div>
 
   <ion-modal [keepContentsMounted]="true">
@@ -73,12 +98,38 @@
     </ng-template>
   </ion-modal>
 
+  <ion-modal [isOpen]="isModalDetalleOpen" (didDismiss)="isModalDetalleOpen = false">
+    <ng-template>
+      <ion-header class="ion-no-border">
+        <ion-toolbar>
+          <ion-title style="color: #1b365d; font-weight: 800;">DETALLE</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="isModalDetalleOpen = false">Cerrar</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding">
+        <div class="header-detalle">
+          <h2>{{ invSeleccionado?.fechaToma | date:'dd/MM/yyyy' }}</h2>
+          <p>Valor Total: <strong>$ {{ invSeleccionado?.totalNeto | number:'1.0-0' }}</strong></p>
+        </div>
+        <ion-grid class="excel-header">
+          <ion-row>
+            <ion-col size="6">PRODUCTO</ion-col>
+            <ion-col size="2">CANT.</ion-col>
+            <ion-col size="4">TOTAL</ion-col>
+          </ion-row>
+        </ion-grid>
+        <ion-grid class="excel-body">
+          <ion-row *ngFor="let item of invSeleccionado?.items" class="excel-row">
+            <ion-col size="6">{{ item.nombre }}</ion-col>
+            <ion-col size="2" class="ion-text-center">{{ item.cantidad }}</ion-col>
+            <ion-col size="4" class="ion-text-end">$ {{ (item.cantidad * item.valorUnitario) | number:'1.0-0' }}</ion-col>
+          </ion-row>
+        </ion-grid>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
 </ion-content>
-
-<ion-fab vertical="bottom" horizontal="end" slot="fixed" class="ion-margin">
-  <ion-fab-button color="success" (click)="guardarInventario()">
-    <ion-icon name="save-outline"></ion-icon>
-  </ion-fab-button>
-</ion-fab>
-
 <app-footer-brbc></app-footer-brbc>
