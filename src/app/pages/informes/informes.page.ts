@@ -2,7 +2,7 @@ import { Component, OnInit, inject, runInInjectionContext, EnvironmentInjector }
 import { CommonModule, DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Chart, registerables } from 'chart.js';
-import { FooterBrbcComponent } from 'src/app/componets/footer-brbc/footer-brbc.component';
+import { FooterBrbcComponent } from '../../componets/footer-brbc/footer-brbc.component';
 import { AuthService } from '../../services/auth';
 import * as XLSX from 'xlsx';
 import { 

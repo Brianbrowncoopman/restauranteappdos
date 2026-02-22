@@ -11,7 +11,7 @@ import {
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { saveOutline } from 'ionicons/icons';
-import { FooterBrbcComponent } from 'src/app/componets/footer-brbc/footer-brbc.component';
+import { FooterBrbcComponent } from '../../componets/footer-brbc/footer-brbc.component' ;
 import { take } from 'rxjs'; // Importante para leer el rol una vez
 
 @Component({

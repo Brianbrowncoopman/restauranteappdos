@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FooterBrbcComponent } from '../../componets/footer-brbc/footer-brbc.component';
 import { FormsModule } from '@angular/forms';
 // Importamos los componentes específicos para asegurar que carguen en el celular
 import { 
@@ -31,7 +32,7 @@ import {
     // Listamos los componentes aquí uno por uno
     IonHeader, IonToolbar, IonButtons, IonBackButton, IonTitle, 
     IonContent, IonItem, IonLabel, IonSelect, IonSelectOption, 
-    IonGrid, IonRow, IonCol, IonInput, IonButton, IonIcon, IonList
+    IonGrid, IonRow, IonCol, IonInput, IonButton, IonIcon, IonList, FooterBrbcComponent
   ]
 })
 export class PedidoPage {

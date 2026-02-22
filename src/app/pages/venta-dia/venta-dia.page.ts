@@ -2,7 +2,7 @@
 
 import { Component, OnInit, Injector, runInInjectionContext } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FooterBrbcComponent } from 'src/app/componets/footer-brbc/footer-brbc.component';
+import { FooterBrbcComponent } from '../../componets/footer-brbc/footer-brbc.component';
 import { FormsModule } from '@angular/forms';
 import { Database, ref, set, onValue } from '@angular/fire/database';
 import { AuthService } from '../../services/auth';

@@ -2,7 +2,8 @@
 import { Component, OnInit, inject, Injector, runInInjectionContext } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { FooterBrbcComponent } from 'src/app/componets/footer-brbc/footer-brbc.component';
+import { AuthService } from '../../services/auth';
+import { FooterBrbcComponent } from "../../componets/footer-brbc/footer-brbc.component";
 import { Database, ref, set, get } from '@angular/fire/database';
 import { 
   IonHeader, IonToolbar, IonTitle, IonContent, IonButtons, 
@@ -18,7 +19,7 @@ import {
   wineOutline, arrowBackOutline, logoWhatsapp, fastFoodOutline, 
   fishOutline, waterOutline, flaskOutline, pizzaOutline, starOutline 
 } from 'ionicons/icons';
-import { AuthService } from 'src/app/services/auth';
+
 import { Subscription } from 'rxjs'; // Añade este import
 
 @Component({

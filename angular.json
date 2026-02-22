@@ -83,7 +83,7 @@
               "buildTarget": "app:build:development"
             },
             "ci": {
-              "progress": false
+              
             }
           },
           "defaultConfiguration": "development"
@@ -132,6 +132,9 @@
     "schematicCollections": [
       "@ionic/angular-toolkit"
     ],
+    "cache": {
+      "enabled": false
+    },
     "analytics": false
   },
   "schematics": {

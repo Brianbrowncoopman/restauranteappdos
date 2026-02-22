@@ -6,22 +6,14 @@ export const environment = {
 
   production: false,
   firebaseConfig : {
-    apiKey: "AIzaSyB3raKwaqM_VJvVONfqIBhtvyYXo3H1yjc",
-    authDomain: "apprestaurantebrbc.firebaseapp.com",
-    databaseURL: "https://apprestaurantebrbc-default-rtdb.firebaseio.com",
-    projectId: "apprestaurantebrbc",
-    storageBucket: "apprestaurantebrbc.firebasestorage.app",
-    messagingSenderId: "987650942023",
-    appId: "1:987650942023:web:41d8fe042d81bcebd33d62",
-    measurementId: "G-KNSWC825PQ"
+    apiKey: "AIzaSyAjfVqcYMF996_9R024nB5r1gcwh6-fHDI",
+    authDomain: "restauranteappdos.firebaseapp.com",
+    databaseURL: "https://restauranteappdos-default-rtdb.firebaseio.com",
+    projectId: "restauranteappdos",
+    storageBucket: "restauranteappdos.firebasestorage.app",
+    messagingSenderId: "903944249455",
+    appId: "1:903944249455:web:0f6ade0724336ee7a2ad9a",
+    measurementId: "G-48MX531T1V"
   },
 };
 
-/*
- * For easier debugging in development mode, you can import the following file
- * to ignore zone related error stack frames such as `zone.run`, `zoneDelegate.invokeTask`.
- *
- * This import should be commented out in production mode because it will have a negative impact
- * on performance if an error is thrown.
- */
-// import 'zone.js/plugins/zone-error';  // Included with Angular CLI.

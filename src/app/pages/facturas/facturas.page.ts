@@ -3,7 +3,7 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule, FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { IonicModule, ToastController } from '@ionic/angular';
-import { FooterBrbcComponent } from 'src/app/componets/footer-brbc/footer-brbc.component';
+import { FooterBrbcComponent } from '../../componets/footer-brbc/footer-brbc.component';
 import { Database, ref, set, push, onValue, Unsubscribe } from '@angular/fire/database';
 import { addIcons } from 'ionicons';
 import { registerLocaleData } from '@angular/common';

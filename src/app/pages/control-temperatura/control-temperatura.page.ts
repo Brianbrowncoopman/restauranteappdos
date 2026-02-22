@@ -9,7 +9,7 @@ import {
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { flameOutline, restaurantOutline, cubeOutline, chevronForwardOutline } from 'ionicons/icons';
-import { FooterBrbcComponent } from 'src/app/componets/footer-brbc/footer-brbc.component';
+import { FooterBrbcComponent } from '../../componets/footer-brbc/footer-brbc.component';
 
 @Component({
   selector: 'app-control-temperatura',

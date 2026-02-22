@@ -7,7 +7,7 @@ import {
   IonButtons, IonBackButton, IonGrid, IonRow, IonCol, IonText, 
   IonSpinner, IonCard, IonCardContent, IonItem, IonLabel, IonInput, IonFab
 } from '@ionic/angular/standalone';
-import { FooterBrbcComponent } from 'src/app/componets/footer-brbc/footer-brbc.component';
+import { FooterBrbcComponent } from '../../componets/footer-brbc/footer-brbc.component';
 import { Database, ref, get } from '@angular/fire/database';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
