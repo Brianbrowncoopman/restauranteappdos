@@ -30,26 +30,40 @@
 
     <ion-grid class="excel-header">
       <ion-row>
-        <ion-col size="4">PRODUCTO</ion-col>
-        <ion-col size="2">CANT.</ion-col>
-        <ion-col size="3">VALOR U.</ion-col>
-        <ion-col size="3">TOTAL</ion-col>
+        <ion-col size="3">ITEM</ion-col>
+        <ion-col size="2.5">CC</ion-col>
+        <ion-col size="2">CANT</ion-col>
+        <ion-col size="2">VALOR</ion-col>
+        <ion-col size="2.5">TOTAL</ion-col>
       </ion-row>
     </ion-grid>
 
     <ion-grid class="excel-body">
       <ion-row *ngFor="let item of items; let i = index" class="excel-row">
-        <ion-col size="4"><ion-input [(ngModel)]="item.nombre" placeholder="Nombre..."></ion-input></ion-col>
+        <ion-col size="3">
+          <ion-input [(ngModel)]="item.nombre" placeholder="..." class="ion-no-padding"></ion-input>
+        </ion-col>
+        
+        <ion-col size="2.5">
+          <ion-select [(ngModel)]="item.centroCosto" interface="popover" toggleIcon="chevron-down-outline" class="custom-select">
+            <ion-select-option value="bar">Bar</ion-select-option>
+            <ion-select-option value="administracion">Adm</ion-select-option>
+            <ion-select-option value="cocina">Coc</ion-select-option>
+            <ion-select-option value="aseo">Aseo</ion-select-option>
+            <ion-select-option value="descartables">Des</ion-select-option>
+          </ion-select>
+        </ion-col>
+
         <ion-col size="2">
           <ion-input type="number" [(ngModel)]="item.cantidad" (ionFocus)="clearZero(item, 'cantidad')" (ionBlur)="setZero(item, 'cantidad')"></ion-input>
         </ion-col>
-        <ion-col size="3">
-          <ion-input type="number" [(ngModel)]="item.valorUnitario" (ionFocus)="clearZero(item, 'valorUnitario')" (ionBlur)="setZero(item, 'valorUnitario')">
-            <div slot="start" style="font-size: 0.7rem; margin-right: 2px;">$</div>
-          </ion-input>
+
+        <ion-col size="2">
+          <ion-input type="number" [(ngModel)]="item.valorUnitario" (ionFocus)="clearZero(item, 'valorUnitario')" (ionBlur)="setZero(item, 'valorUnitario')"></ion-input>
         </ion-col>
-        <ion-col size="3" class="total-col">
-          <span>{{ (item.cantidad * item.valorUnitario) | number:'1.0-0' }}</span>
+
+        <ion-col size="2.5" class="total-col">
+          <span style="font-size: 0.7rem;">{{ (item.cantidad * item.valorUnitario) | number:'1.0-0' }}</span>
           <ion-button fill="clear" color="danger" (click)="eliminarFila(i)" class="btn-delete">
             <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
           </ion-button>
@@ -86,17 +100,7 @@
         <ion-icon name="chevron-forward-outline" slot="end" size="small"></ion-icon>
       </ion-item>
     </ion-list>
-    
-    <div *ngIf="historialInventarios.length === 0" class="ion-text-center ion-padding">
-      <p>No hay inventarios registrados.</p>
-    </div>
   </div>
-
-  <ion-modal [keepContentsMounted]="true">
-    <ng-template>
-      <ion-datetime id="datetime-inv" presentation="date" [(ngModel)]="fechaActualISO"></ion-datetime>
-    </ng-template>
-  </ion-modal>
 
   <ion-modal [isOpen]="isModalDetalleOpen" (didDismiss)="isModalDetalleOpen = false">
     <ng-template>
@@ -115,14 +119,16 @@
         </div>
         <ion-grid class="excel-header">
           <ion-row>
-            <ion-col size="6">PRODUCTO</ion-col>
-            <ion-col size="2">CANT.</ion-col>
-            <ion-col size="4">TOTAL</ion-col>
+            <ion-col size="3">PROD.</ion-col>
+            <ion-col size="3">CC</ion-col>
+            <ion-col size="2">CANT</ion-col>
+            <ion-col size="4" class="ion-text-end">TOTAL</ion-col>
           </ion-row>
         </ion-grid>
         <ion-grid class="excel-body">
           <ion-row *ngFor="let item of invSeleccionado?.items" class="excel-row">
-            <ion-col size="6">{{ item.nombre }}</ion-col>
+            <ion-col size="3">{{ item.nombre }}</ion-col>
+            <ion-col size="3" style="text-transform: uppercase; font-size: 0.65rem;">{{ item.centroCosto }}</ion-col>
             <ion-col size="2" class="ion-text-center">{{ item.cantidad }}</ion-col>
             <ion-col size="4" class="ion-text-end">$ {{ (item.cantidad * item.valorUnitario) | number:'1.0-0' }}</ion-col>
           </ion-row>
@@ -132,4 +138,11 @@
   </ion-modal>
 
 </ion-content>
+
+<ion-modal [keepContentsMounted]="true">
+  <ng-template>
+    <ion-datetime id="datetime-inv" presentation="date" [(ngModel)]="fechaActualISO"></ion-datetime>
+  </ng-template>
+</ion-modal>
+
 <app-footer-brbc></app-footer-brbc>

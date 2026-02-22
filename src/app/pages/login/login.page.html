@@ -1,26 +1,44 @@
-<ion-header>
-  <ion-toolbar color="dark">
-    <ion-title>Acceso al Sistema</ion-title>
-  </ion-toolbar>
-</ion-header>
-
-<ion-content class="ion-padding">
-  <div style="text-align: center; margin-top: 50px;">
-    <ion-icon name="restaurant-outline" style="font-size: 80px;"></ion-icon>
-    <h2>Restaurante Admin</h2>
+<ion-content class="ion-padding bluejar-theme">
+  
+  <div class="brand-hero">
+    <div class="logo-container">
+      <img src="assets/blue.png" alt="RestauranteApp" class="hero-logo">
+    </div>
+    <div class="brand-info">
+      <h1 class="brand-name">RestauranteApp</h1>
+      <span class="brand-tagline">Acceso Administrativo</span>
+    </div>
   </div>
 
-  <ion-item lines="full" class="ion-margin-top">
-    <ion-label position="floating">Correo Electrónico</ion-label>
-    <ion-input type="email" [(ngModel)]="email"></ion-input>
-  </ion-item>
+  <div class="login-container">
+    <ion-list lines="none">
+      <div class="custom-input-box">
+        <ion-label>Correo Electrónico</ion-label>
+        <ion-item class="bj-input-item">
+          <ion-icon name="mail-outline" slot="start"></ion-icon>
+          <ion-input type="email" [(ngModel)]="email" placeholder="ejemplo@correo.com"></ion-input>
+        </ion-item>
+      </div>
 
-  <ion-item lines="full">
-    <ion-label position="floating">Contraseña</ion-label>
-    <ion-input type="password" [(ngModel)]="password"></ion-input>
-  </ion-item>
+      <div class="custom-input-box ion-margin-top">
+        <ion-label>Contraseña</ion-label>
+        <ion-item class="bj-input-item">
+          <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+          <ion-input [type]="passwordVisible ? 'text' : 'password'" [(ngModel)]="password" placeholder="********"></ion-input>
+          <ion-button fill="clear" slot="end" (click)="togglePassword()">
+            <ion-icon [name]="passwordVisible ? 'eye-off-outline' : 'eye-outline'" color="medium"></ion-icon>
+          </ion-button>
+        </ion-item>
+      </div>
+    </ion-list>
 
-  <ion-button expand="block" (click)="iniciarSesion()" class="ion-margin-top" color="dark">
-    Entrar
-  </ion-button>
+    <ion-button expand="block" (click)="iniciarSesion()" class="btn-login" color="dark">
+      ENTRAR
+    </ion-button>
+  </div>
+
 </ion-content>
+
+<app-footer-brbc></app-footer-brbc>
+
+ 

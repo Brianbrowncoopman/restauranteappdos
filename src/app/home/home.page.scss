@@ -1,58 +1,83 @@
-ion-header {
-  background-color: #f4f1ea; // Fondo igual al de la página para que no haya saltos
-}
-
-
-
-
-.logo-wrapper-full {
-  width: 100%;
-  height: 120px; // Altura ideal para que el logo respire
+// HEADER TIPO HERO
+.brand-hero {
+  background: #f4f1ea; // Color crema de fondo
+  padding: 30px 20px 15px 20px;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
-  overflow: hidden;
-  background-color: #f4f1ea;
-  
-  img {
+  justify-content: center;
+  border-bottom-left-radius: 30px;
+  border-bottom-right-radius: 30px;
+
+  .logo-container {
     width: 100%;
-    height: 100%;
-    object-fit: cover; // Esto hace que la textura llene el header sin estirar el logo
-    display: block;
+    max-width: 160px; // Esto le da la amplitud horizontal
+    margin-bottom: 8px;
+    
+    .hero-logo {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      // Sombra sutil para despegarlo del fondo
+      filter: drop-shadow(0px 4px 6px rgba(27, 54, 93, 0.12));
+    }
+  }
+
+  .brand-info {
+    text-align: center;
+    
+    .brand-name {
+      color: #1b365d;
+      font-weight: 800;
+      font-size: 1.5rem; // Nombre más grande y elegante
+      margin: 0;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-tagline {
+      color: #8a8a8a;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
   }
 }
 
-// AJUSTE DE TARJETAS (Para que se vean como la imagen que te envié)
+// AJUSTE DE CONTENIDO PARA QUE NO PEGUE AL HERO
+ion-content {
+  --background: #f4f1ea;
+}
+
+// Mantenemos tus estilos de tarjetas que ya se ven bien
 .menu-card {
-  margin: 20px 0;
+  margin: 10px 0; // Reducido un poco para que quepa más
   background: transparent;
   box-shadow: none;
-  border: none;
   display: flex;
   flex-direction: column;
   align-items: center;
 
   ion-card-title {
-    margin-top: 12px;
-    font-size: 0.8rem;
+    margin-top: 10px;
+    font-size: 0.75rem;
     font-weight: 800;
     color: #1b365d;
-    letter-spacing: 1px;
-    text-transform: uppercase;
+    text-align: center;
   }
 }
 
 .card-icon-wrapper {
-  width: 90px;
-  height: 90px;
-  border-radius: 35px; // Estilo muy redondeado
+  width: 100px; // Un poco más grandes para balancear el nuevo header
+  height: 100px;
+  border-radius: 30px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 12px 24px rgba(27, 54, 93, 0.18);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
   
   ion-icon {
-    font-size: 40px;
+    font-size: 45px;
     color: white;
   }
 }
@@ -66,3 +91,28 @@ ion-header {
 .bj-gris    { background: #5a5a66; }
 .bj-morado  { background: #6a5acd; }
 .bj-celeste { background: #3880ff; }
+
+
+// ... (manten tus estilos de brand-hero iguales)
+
+// NUEVO: Estilo para alinear horizontalmente las frases
+.welcome-section {
+  text-align: center; // Alinea el texto al centro
+  margin: 20px 0;    // Espaciado arriba y abajo
+  width: 100%;       // Asegura que ocupe todo el ancho disponible
+
+  h1 {
+    color: #1b365d;
+    font-weight: 800;
+    font-size: 1.6rem;
+    margin-bottom: 5px;
+  }
+
+  p {
+    color: #666;
+    font-size: 1rem;
+    margin-top: 0;
+  }
+}
+
+// ... (manten el resto de tus estilos de menu-card, icon-wrapper y colores bj- iguales)

@@ -85,3 +85,22 @@ ion-fab {
   min-height: 45px;
   font-size: 0.9rem;
 }
+
+.custom-select {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #1b365d;
+  min-height: 20px;
+  --placeholder-color: #999;
+  --padding-start: 0;
+}
+
+// Ajuste para las columnas de la tabla compacta
+.excel-row ion-col {
+  padding: 2px 4px;
+}
+
+// Para que el texto largo del Centro de Costo no rompa la fila
+ion-select::part(text) {
+  text-transform: capitalize;
+}

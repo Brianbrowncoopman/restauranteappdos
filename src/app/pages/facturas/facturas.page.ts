@@ -1,12 +1,21 @@
 
-
-/*
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule, FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { IonicModule, ToastController } from '@ionic/angular';
 import { FooterBrbcComponent } from 'src/app/componets/footer-brbc/footer-brbc.component';
 import { Database, ref, set, push, onValue, Unsubscribe } from '@angular/fire/database';
+import { addIcons } from 'ionicons';
+import { registerLocaleData } from '@angular/common';
+import localeEs from '@angular/common/locales/es';
+import { 
+  personOutline, businessOutline, pieChartOutline, saveOutline, 
+  calendarOutline, alertCircleOutline, documentTextOutline, 
+  calendarClearOutline, timeOutline, fileTrayOutline, chevronDownOutline,
+  searchOutline, filterOutline, swapVerticalOutline
+} from 'ionicons/icons';
+
+
 
 @Component({
   selector: 'app-facturas',
@@ -16,10 +25,15 @@ import { Database, ref, set, push, onValue, Unsubscribe } from '@angular/fire/da
   imports: [IonicModule, CommonModule, FormsModule, ReactiveFormsModule, FooterBrbcComponent]
 })
 export class FacturasPage implements OnInit, OnDestroy {
+
+
+  
+
   segmentModel = 'registro';
   facturaForm!: FormGroup;
   listadoFacturas: any[] = [];
   fechaSeleccionada: string = new Date().toISOString().split('T')[0];
+  textoBusqueda: string = ''; // Para el filtro
   private stopListening?: Unsubscribe;
 
   constructor(
@@ -27,8 +41,37 @@ export class FacturasPage implements OnInit, OnDestroy {
     private database: Database,
     private toastController: ToastController
   ) {
+    addIcons({ 
+      personOutline, businessOutline, pieChartOutline, saveOutline, 
+      calendarOutline, alertCircleOutline, documentTextOutline, 
+      calendarClearOutline, timeOutline, fileTrayOutline, chevronDownOutline,
+      searchOutline, filterOutline, swapVerticalOutline
+    });
+    this.initForm();
+  }
+
+  // Getter para filtrar en tiempo real
+  get facturasFiltradas() {
+    if (!this.textoBusqueda) return this.listadoFacturas;
+    
+    const busqueda = this.textoBusqueda.toLowerCase();
+    return this.listadoFacturas.filter(f => {
+      return f.proveedor?.toLowerCase().includes(busqueda) || 
+             f.rutEmisor?.toLowerCase().includes(busqueda) ||
+             f.fechaLlegada?.includes(busqueda) ||
+             f.total?.toString().includes(busqueda) ||
+             f.centroCosto?.toLowerCase().includes(busqueda);
+    });
+  }
+
+  ngOnInit() { this.cargarFacturas(); }
+
+  ngOnDestroy() { if (this.stopListening) this.stopListening(); }
+
+  initForm() {
     this.facturaForm = this.fb.group({
       fechaRecepcion: [this.fechaSeleccionada, Validators.required],
+      proveedor: ['', Validators.required],
       rutEmisor: ['', Validators.required],
       fechaLlegada: [this.fechaSeleccionada, Validators.required],
       centroCosto: ['', Validators.required],
@@ -40,255 +83,88 @@ export class FacturasPage implements OnInit, OnDestroy {
     });
   }
 
-  ngOnInit() {
-    this.cargarFacturas();
-  }
-
-  ngOnDestroy() {
-    if (this.stopListening) this.stopListening();
-  }
-
-  // Función para asignar colores por centro de costo
-  getColorCentroCosto(centro: string): string {
-    switch (centro?.toLowerCase()) {
-      case 'cocina': return '#e74c3c'; // Rojo
-      case 'bar': return '#3498db';    // Azul
-      case 'administracion': return '#f1c40f'; // Amarillo/Dorado
-      case 'aseo': return '#2ecc71';   // Verde
-      case 'descartables': return '#9b59b6'; // Morado
-      default: return '#1b365d';       // Color base
-    }
-  }
-
   cargarFacturas() {
     if (this.stopListening) this.stopListening();
-    const fechaBusqueda = this.fechaSeleccionada.split('T')[0];
-    const dbRef = ref(this.database, `facturas/${fechaBusqueda}`);
+    const date = new Date(this.fechaSeleccionada);
+    const mesPrefijo = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+    const dbRef = ref(this.database, 'facturas');
     
     this.stopListening = onValue(dbRef, (snapshot) => {
       const data = snapshot.val();
+      const listaTemporal: any[] = [];
       if (data) {
-        this.listadoFacturas = Object.keys(data).map(key => ({
-          id: key,
-          ...data[key]
-        }));
+        Object.keys(data).forEach(fechaKey => {
+          if (fechaKey.startsWith(mesPrefijo)) {
+            const facturasDeEseDia = data[fechaKey];
+            Object.keys(facturasDeEseDia).forEach(id => {
+              listaTemporal.push({ id, fechaNodo: fechaKey, ...facturasDeEseDia[id] });
+            });
+          }
+        });
+        this.listadoFacturas = listaTemporal.sort((a, b) => new Date(b.fechaLlegada).getTime() - new Date(a.fechaLlegada).getTime());
       } else {
         this.listadoFacturas = [];
       }
     });
   }
 
-  cambiarFecha(event: any) {
-    this.fechaSeleccionada = event.detail.value;
-    this.cargarFacturas();
-    this.facturaForm.patchValue({
-      fechaRecepcion: this.fechaSeleccionada.split('T')[0],
-      fechaLlegada: this.fechaSeleccionada.split('T')[0]
+  // BOTÓN PARA ORDENAR POR CENTRO DE COSTO
+  ordenarPorCentroCosto() {
+    this.listadoFacturas.sort((a, b) => {
+      const ccA = a.centroCosto?.toLowerCase() || '';
+      const ccB = b.centroCosto?.toLowerCase() || '';
+      return ccA.localeCompare(ccB);
     });
   }
 
-  calcularTotales() {
-    const values = this.facturaForm.getRawValue();
-    const neto = Number(values.valorNeto) || 0;
-    const flete = Number(values.valorFlete) || 0;
-    const otros = Number(values.otrosImpuestos) || 0;
+  calcularTotalMensual() {
+    return this.facturasFiltradas.reduce((acc, f) => acc + (Number(f.total) || 0), 0);
+  }
 
+  // Resto de funciones (cambiarFecha, calcularTotales, guardarFactura, etc.) se mantienen igual...
+  cambiarFecha(event: any) {
+    this.fechaSeleccionada = event.detail.value.split('T')[0];
+    this.cargarFacturas();
+  }
+
+  calcularTotales() {
+    const neto = Number(this.facturaForm.get('valorNeto')?.value) || 0;
+    const flete = Number(this.facturaForm.get('valorFlete')?.value) || 0;
+    const otros = Number(this.facturaForm.get('otrosImpuestos')?.value) || 0;
     const iva = Math.round((neto + flete) * 0.19);
     const total = (neto + flete + iva) + otros;
-
-    this.facturaForm.patchValue({
-      valorIva: iva,
-      total: total
-    }, { emitEvent: false });
+    this.facturaForm.patchValue({ valorIva: iva, total: total }, { emitEvent: false });
   }
 
   async guardarFactura() {
-    if (this.facturaForm.valid) {
-      const data = this.facturaForm.getRawValue();
-      const fechaKey = data.fechaRecepcion.split('T')[0];
-
-      try {
-        const dbRef = ref(this.database, `facturas/${fechaKey}`);
-        const nuevaFacturaRef = push(dbRef);
-        await set(nuevaFacturaRef, data);
-        
-        this.presentToast('Factura guardada correctamente');
-        this.fechaSeleccionada = fechaKey;
-        this.cargarFacturas();
-        this.resetForm();
-        this.segmentModel = 'listado';
-      } catch (error) {
-        console.error('Error al guardar:', error);
-        this.presentToast('Error al conectar con la base de datos');
-      }
-    }
+    if (this.facturaForm.invalid) return;
+    const data = this.facturaForm.getRawValue();
+    const fechaKey = data.fechaRecepcion; 
+    try {
+      const dbRef = ref(this.database, `facturas/${fechaKey}`);
+      await set(push(dbRef), data);
+      this.presentToast('Factura guardada');
+      this.resetForm();
+      this.segmentModel = 'listado';
+    } catch (error) { this.presentToast('Error al guardar'); }
   }
 
   resetForm() {
     this.facturaForm.reset({
-      fechaRecepcion: this.fechaSeleccionada.split('T')[0],
-      fechaLlegada: this.fechaSeleccionada.split('T')[0],
-      valorNeto: 0,
-      valorFlete: 0,
-      valorIva: 0,
-      otrosImpuestos: 0,
-      total: 0
+      fechaRecepcion: this.fechaSeleccionada, fechaLlegada: this.fechaSeleccionada,
+      proveedor: '', rutEmisor: '', valorNeto: 0, valorFlete: 0, valorIva: 0, otrosImpuestos: 0, total: 0
     });
   }
 
   async presentToast(msg: string) {
-    const toast = await this.toastController.create({
-      message: msg,
-      duration: 2000,
-      position: 'bottom'
-    });
+    const toast = await this.toastController.create({ message: msg, duration: 2000, position: 'bottom' });
     toast.present();
-  }
-}*/
-
-import { Component, OnInit, OnDestroy } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule, ReactiveFormsModule, FormGroup, FormBuilder, Validators } from '@angular/forms';
-import { IonicModule, ToastController } from '@ionic/angular';
-import { FooterBrbcComponent } from 'src/app/componets/footer-brbc/footer-brbc.component';
-import { Database, ref, set, push, onValue, Unsubscribe } from '@angular/fire/database';
-
-@Component({
-  selector: 'app-facturas',
-  templateUrl: './facturas.page.html',
-  styleUrls: ['./facturas.page.scss'],
-  standalone: true,
-  imports: [IonicModule, CommonModule, FormsModule, ReactiveFormsModule, FooterBrbcComponent]
-})
-export class FacturasPage implements OnInit, OnDestroy {
-  segmentModel = 'registro';
-  facturaForm!: FormGroup;
-  listadoFacturas: any[] = [];
-  fechaSeleccionada: string = new Date().toISOString().split('T')[0];
-  private stopListening?: Unsubscribe;
-
-  constructor(
-    private fb: FormBuilder,
-    private database: Database,
-    private toastController: ToastController
-  ) {
-    this.facturaForm = this.fb.group({
-      fechaRecepcion: [this.fechaSeleccionada, Validators.required],
-      proveedor: ['', Validators.required], // NUEVO CAMPO
-      rutEmisor: ['', Validators.required],
-      fechaLlegada: [this.fechaSeleccionada, Validators.required],
-      centroCosto: ['', Validators.required],
-      valorNeto: [0, [Validators.required, Validators.min(0)]],
-      valorFlete: [0],
-      valorIva: [0],
-      otrosImpuestos: [0],
-      total: [0]
-    });
-  }
-
-  ngOnInit() {
-    this.cargarFacturas();
-  }
-
-  ngOnDestroy() {
-    if (this.stopListening) this.stopListening();
   }
 
   getColorCentroCosto(centro: string): string {
-    switch (centro?.toLowerCase()) {
-      case 'cocina': return '#e74c3c'; 
-      case 'bar': return '#3498db';    
-      case 'administracion': return '#f1c40f'; 
-      case 'aseo': return '#2ecc71';   
-      case 'descartables': return '#9b59b6'; 
-      default: return '#1b365d';       
-    }
-  }
-
-  cargarFacturas() {
-    if (this.stopListening) this.stopListening();
-    const fechaBusqueda = this.fechaSeleccionada.split('T')[0];
-    const dbRef = ref(this.database, `facturas/${fechaBusqueda}`);
-    
-    this.stopListening = onValue(dbRef, (snapshot) => {
-      const data = snapshot.val();
-      if (data) {
-        this.listadoFacturas = Object.keys(data).map(key => ({
-          id: key,
-          ...data[key]
-        }));
-      } else {
-        this.listadoFacturas = [];
-      }
-    });
-  }
-
-  cambiarFecha(event: any) {
-    this.fechaSeleccionada = event.detail.value;
-    this.cargarFacturas();
-    this.facturaForm.patchValue({
-      fechaRecepcion: this.fechaSeleccionada.split('T')[0],
-      fechaLlegada: this.fechaSeleccionada.split('T')[0]
-    });
-  }
-
-  calcularTotales() {
-    const values = this.facturaForm.getRawValue();
-    const neto = Number(values.valorNeto) || 0;
-    const flete = Number(values.valorFlete) || 0;
-    const otros = Number(values.otrosImpuestos) || 0;
-
-    const iva = Math.round((neto + flete) * 0.19);
-    const total = (neto + flete + iva) + otros;
-
-    this.facturaForm.patchValue({
-      valorIva: iva,
-      total: total
-    }, { emitEvent: false });
-  }
-
-  async guardarFactura() {
-    if (this.facturaForm.valid) {
-      const data = this.facturaForm.getRawValue();
-      const fechaKey = data.fechaRecepcion.split('T')[0];
-
-      try {
-        const dbRef = ref(this.database, `facturas/${fechaKey}`);
-        const nuevaFacturaRef = push(dbRef);
-        await set(nuevaFacturaRef, data);
-        
-        this.presentToast('Factura guardada correctamente');
-        this.fechaSeleccionada = fechaKey;
-        this.cargarFacturas();
-        this.resetForm();
-        this.segmentModel = 'listado';
-      } catch (error) {
-        console.error('Error al guardar:', error);
-        this.presentToast('Error al conectar con la base de datos');
-      }
-    }
-  }
-
-  resetForm() {
-    this.facturaForm.reset({
-      fechaRecepcion: this.fechaSeleccionada.split('T')[0],
-      fechaLlegada: this.fechaSeleccionada.split('T')[0],
-      proveedor: '',
-      rutEmisor: '',
-      valorNeto: 0,
-      valorFlete: 0,
-      valorIva: 0,
-      otrosImpuestos: 0,
-      total: 0
-    });
-  }
-
-  async presentToast(msg: string) {
-    const toast = await this.toastController.create({
-      message: msg,
-      duration: 2000,
-      position: 'bottom'
-    });
-    toast.present();
+    const colors: { [key: string]: string } = {
+      'cocina': '#e74c3c', 'bar': '#3498db', 'administracion': '#f1c40f', 'aseo': '#2ecc71', 'descartables': '#9b59b6'
+    };
+    return colors[centro?.toLowerCase()] || '#1b365d';
   }
 }

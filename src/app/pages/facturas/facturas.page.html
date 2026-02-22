@@ -1,5 +1,3 @@
-
-<!--  
 <ion-header class="ion-no-border">
   <ion-toolbar color="light" style="--border-style: none; --background: #f4f1ea;">
     <ion-buttons slot="start">
@@ -30,9 +28,13 @@
 
 <ion-content class="ion-padding bluejar-theme" style="--background: #f4f1ea;">
 
-  <div class="welcome-section">
-    <h2 class="section-title">{{ segmentModel === 'registro' ? 'Nueva Factura' : 'Historial' }}</h2>
-    <p>{{ segmentModel === 'registro' ? 'Ingrese los datos del documento' : 'Visualizando facturas del día' }}</p>
+  <div class="welcome-section" style="margin-bottom: 20px;">
+    <h2 style="color: #1b365d; font-weight: 800; margin-bottom: 5px;">
+      {{ segmentModel === 'registro' ? 'Nueva Factura' : 'Historial Mensual' }}
+    </h2>
+    <p style="color: #666; margin: 0;">
+      {{ segmentModel === 'registro' ? 'Ingrese los datos del documento' : 'Visualizando facturas del mes' }}
+    </p>
   </div>
 
   <div *ngIf="segmentModel === 'registro'">
@@ -40,243 +42,54 @@
       <ion-grid class="ion-no-padding">
         <ion-row>
           <ion-col size="12">
-            <div class="input-card small-card">
-              <div class="input-header">
-                <ion-icon name="business-outline" style="color: #1b365d;"></ion-icon>
-                <ion-label>RUT Emisor</ion-label>
-              </div>
-              <ion-item lines="none" style="--background: #ffffff; border-radius: 8px; margin-top: 5px; border: 1px solid #ddd;">
-                <ion-input type="text" formControlName="rutEmisor" placeholder="12.345.678-k"></ion-input>
-              </ion-item>
-            </div>
-          </ion-col>
-
-          <ion-col size="6">
-            <div class="input-card small-card">
-              <div class="input-header"><ion-label>Recepción</ion-label></div>
-              <ion-item lines="none" style="--background: #ffffff; border-radius: 8px; margin-top: 5px; border: 1px solid #ddd;">
-                <ion-input type="date" formControlName="fechaRecepcion"></ion-input>
-              </ion-item>
-            </div>
-          </ion-col>
-
-          <ion-col size="6">
-            <div class="input-card small-card">
-              <div class="input-header"><ion-label>Llegada</ion-label></div>
-              <ion-item lines="none" style="--background: #ffffff; border-radius: 8px; margin-top: 5px; border: 1px solid #ddd;">
-                <ion-input type="date" formControlName="fechaLlegada"></ion-input>
-              </ion-item>
-            </div>
-          </ion-col>
-
-          <ion-col size="12">
-            <div class="input-card small-card">
-              <div class="input-header">
-                <ion-icon name="pie-chart-outline" style="color: #1b365d;"></ion-icon>
-                <ion-label>Centro de Costo</ion-label>
-              </div>
-              <ion-item lines="none" style="--background: #ffffff; border-radius: 8px; margin-top: 5px; border: 1px solid #ddd;">
-                <ion-select interface="popover" placeholder="Seleccione" formControlName="centroCosto" style="width: 100%;">
-                  <ion-select-option value="cocina">Cocina</ion-select-option>
-                  <ion-select-option value="bar">Bar</ion-select-option>
-                  <ion-select-option value="administracion">Administración</ion-select-option>
-                  <ion-select-option value="aseo">Aseo</ion-select-option>
-                  <ion-select-option value="descartables">Descartables</ion-select-option>
-                </ion-select>
-              </ion-item>
-            </div>
-          </ion-col>
-
-          <ion-col size="6">
-            <div class="input-card small-card">
-              <div class="input-header"><ion-label>Neto ($)</ion-label></div>
-              <ion-item lines="none" style="--background: #ffffff; border-radius: 8px; margin-top: 5px; border: 1px solid #ddd;">
-                <ion-input type="number" formControlName="valorNeto" (ionInput)="calcularTotales()"></ion-input>
-              </ion-item>
-            </div>
-          </ion-col>
-
-          <ion-col size="6">
-            <div class="input-card small-card">
-              <div class="input-header"><ion-label>Flete ($)</ion-label></div>
-              <ion-item lines="none" style="--background: #ffffff; border-radius: 8px; margin-top: 5px; border: 1px solid #ddd;">
-                <ion-input type="number" formControlName="valorFlete" (ionInput)="calcularTotales()"></ion-input>
-              </ion-item>
-            </div>
-          </ion-col>
-
-          <ion-col size="6">
-            <div class="input-card small-card">
-              <div class="input-header"><ion-label>IVA (19%)</ion-label></div>
-              <ion-item lines="none" style="--background: #f0f0f0; border-radius: 8px; margin-top: 5px;">
-                <ion-input type="number" formControlName="valorIva" readonly></ion-input>
-              </ion-item>
-            </div>
-          </ion-col>
-
-          <ion-col size="6">
-            <div class="input-card small-card">
-              <div class="input-header"><ion-label>Otros Imp.</ion-label></div>
-              <ion-item lines="none" style="--background: #ffffff; border-radius: 8px; margin-top: 5px; border: 1px solid #ddd;">
-                <ion-input type="number" formControlName="otrosImpuestos" (ionInput)="calcularTotales()"></ion-input>
-              </ion-item>
-            </div>
-          </ion-col>
-
-          <ion-col size="12">
-            <div class="input-card" style="background: #1b365d; margin-top: 10px; border-radius: 12px; padding: 12px;">
-              <div style="display: flex; justify-content: space-between; align-items: center;">
-                <ion-label style="color: white; font-weight: 800;">TOTAL FACTURA</ion-label>
-                <ion-label style="color: #ffffff; font-weight: 800; font-size: 1.4rem;">
-                  $ {{ facturaForm.get('total')?.value | number }}
-                </ion-label>
-              </div>
-            </div>
-          </ion-col>
-        </ion-row>
-      </ion-grid>
-
-      <div class="ion-padding-top">
-        <ion-button expand="block" style="--background: #1b365d;" shape="round" (click)="guardarFactura()" [disabled]="facturaForm.invalid">
-          <ion-icon slot="start" name="save-outline"></ion-icon>
-          GUARDAR FACTURA
-        </ion-button>
-      </div>
-    </form>
-  </div>
-
-  <div *ngIf="segmentModel === 'listado'">
-    <div class="existencias-container">
-      <ion-chip color="primary" mode="ios" outline="true" class="ion-margin-bottom">
-        <ion-icon name="calendar"></ion-icon>
-        <ion-label>{{ fechaSeleccionada | date:'dd/MM/yyyy' }}</ion-label>
-      </ion-chip>
-
-      <div class="input-card stock-card ion-margin-bottom" *ngFor="let f of listadoFacturas" 
-           [style.border-left]="'6px solid ' + getColorCentroCosto(f.centroCosto)"
-           style="background: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
-        
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-          <ion-label style="font-size: 1.1rem; font-weight: 700; color: #1b365d;">{{ f.rutEmisor }}</ion-label>
-          <ion-badge [style.--background]="getColorCentroCosto(f.centroCosto)" style="color: white; padding: 5px 10px; border-radius: 4px;">
-            {{ f.centroCosto | uppercase }}
-          </ion-badge>
-        </div>
-        
-        <p style="margin: 5px 0; font-size: 0.8rem; color: #888;">Llegada: {{ f.fechaLlegada }}</p>
-
-        <div style="border-top: 1px dashed #ccc; margin-top: 8px; padding-top: 8px; display: flex; justify-content: space-between; align-items: center;">
-          <div style="font-size: 0.75rem; color: #666;">
-            Base+Flete: ${{ (f.valorNeto + f.valorFlete) | number }}<br>
-            IVA: ${{ f.valorIva | number }}
-          </div>
-          <div style="text-align: right;">
-            <small style="color: #999; display: block; font-size: 0.65rem;">TOTAL</small>
-            <strong style="font-size: 1.2rem; color: #1b365d;">${{ f.total | number }}</strong>
-          </div>
-        </div>
-      </div>
-
-      <div *ngIf="listadoFacturas.length === 0" class="ion-text-center ion-padding">
-        <ion-icon name="alert-circle-outline" style="font-size: 48px; color: #ccc;"></ion-icon>
-        <p>No hay facturas registradas en esta fecha.</p>
-      </div>
-    </div>
-  </div>
-</ion-content>
-
-<app-footer-brbc></app-footer-brbc>
-
--->
-
-<ion-header class="ion-no-border">
-  <ion-toolbar color="light" style="--border-style: none; --background: #f4f1ea;">
-    <ion-buttons slot="start">
-      <ion-back-button defaultHref="/home" text="Volver" style="color: #1b365d;"></ion-back-button>
-    </ion-buttons>
-    <ion-title style="font-weight: 800; color: #1b365d; text-transform: uppercase; letter-spacing: 1px;">Facturas</ion-title>
-    <ion-buttons slot="end">
-      <ion-datetime-button datetime="datetime-facturas" class="ion-margin-end"></ion-datetime-button>
-      <ion-modal [keepContentsMounted]="true">
-        <ng-template>
-          <ion-datetime id="datetime-facturas" presentation="date" (ionChange)="cambiarFecha($event)"></ion-datetime>
-        </ng-template>
-      </ion-modal>
-    </ion-buttons>
-  </ion-toolbar>
-
-  <ion-toolbar style="--background: #f4f1ea;">
-    <ion-segment [(ngModel)]="segmentModel" mode="ios" class="custom-segment">
-      <ion-segment-button value="registro">
-        <ion-label>REGISTRO</ion-label>
-      </ion-segment-button>
-      <ion-segment-button value="listado">
-        <ion-label>LISTADO</ion-label>
-      </ion-segment-button>
-    </ion-segment>
-  </ion-toolbar>
-</ion-header>
-
-<ion-content class="ion-padding bluejar-theme" style="--background: #f4f1ea;">
-
-  <div class="welcome-section">
-    <h2 class="section-title">{{ segmentModel === 'registro' ? 'Nueva Factura' : 'Historial' }}</h2>
-    <p>{{ segmentModel === 'registro' ? 'Ingrese los datos del documento' : 'Visualizando facturas del día' }}</p>
-  </div>
-
-  <div *ngIf="segmentModel === 'registro'">
-    <form [formGroup]="facturaForm">
-      <ion-grid class="ion-no-padding">
-        <ion-row>
-          <ion-col size="12">
-            <div class="input-card small-card">
-              <div class="input-header">
+            <div class="input-card small-card" style="margin-bottom: 15px;">
+              <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
                 <ion-icon name="person-outline" style="color: #1b365d;"></ion-icon>
-                <ion-label>Nombre Proveedor / Razón Social</ion-label>
+                <ion-label style="font-weight: 700; color: #1b365d;">Proveedor / Razón Social</ion-label>
               </div>
-              <ion-item lines="none" style="--background: #ffffff; border-radius: 8px; margin-top: 5px; border: 1px solid #ddd;">
+              <ion-item lines="none" style="--background: #ffffff; border-radius: 8px; border: 1px solid #ddd;">
                 <ion-input type="text" formControlName="proveedor" placeholder="Ej: Distribuidora Alimentos S.A."></ion-input>
               </ion-item>
             </div>
           </ion-col>
 
           <ion-col size="12">
-            <div class="input-card small-card">
-              <div class="input-header">
+            <div class="input-card small-card" style="margin-bottom: 15px;">
+              <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
                 <ion-icon name="business-outline" style="color: #1b365d;"></ion-icon>
-                <ion-label>RUT Emisor</ion-label>
+                <ion-label style="font-weight: 700; color: #1b365d;">RUT Emisor</ion-label>
               </div>
-              <ion-item lines="none" style="--background: #ffffff; border-radius: 8px; margin-top: 5px; border: 1px solid #ddd;">
+              <ion-item lines="none" style="--background: #ffffff; border-radius: 8px; border: 1px solid #ddd;">
                 <ion-input type="text" formControlName="rutEmisor" placeholder="12.345.678-k"></ion-input>
               </ion-item>
             </div>
           </ion-col>
 
-          <ion-col size="6">
-            <div class="input-card small-card">
-              <div class="input-header"><ion-label>Recepción</ion-label></div>
-              <ion-item lines="none" style="--background: #ffffff; border-radius: 8px; margin-top: 5px; border: 1px solid #ddd;">
+          <ion-col size="6" style="padding-right: 5px;">
+            <div class="input-card small-card" style="margin-bottom: 15px;">
+              <ion-label style="font-weight: 700; color: #1b365d; font-size: 0.8rem;">REPEPCIÓN</ion-label>
+              <ion-item lines="none" style="--background: #ffffff; border-radius: 8px; border: 1px solid #ddd; margin-top: 5px;">
                 <ion-input type="date" formControlName="fechaRecepcion"></ion-input>
               </ion-item>
             </div>
           </ion-col>
 
-          <ion-col size="6">
-            <div class="input-card small-card">
-              <div class="input-header"><ion-label>Llegada</ion-label></div>
-              <ion-item lines="none" style="--background: #ffffff; border-radius: 8px; margin-top: 5px; border: 1px solid #ddd;">
+          <ion-col size="6" style="padding-left: 5px;">
+            <div class="input-card small-card" style="margin-bottom: 15px;">
+              <ion-label style="font-weight: 700; color: #1b365d; font-size: 0.8rem;">LLEGADA</ion-label>
+              <ion-item lines="none" style="--background: #ffffff; border-radius: 8px; border: 1px solid #ddd; margin-top: 5px;">
                 <ion-input type="date" formControlName="fechaLlegada"></ion-input>
               </ion-item>
             </div>
           </ion-col>
 
           <ion-col size="12">
-            <div class="input-card small-card">
-              <div class="input-header">
+            <div class="input-card small-card" style="margin-bottom: 15px;">
+              <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
                 <ion-icon name="pie-chart-outline" style="color: #1b365d;"></ion-icon>
-                <ion-label>Centro de Costo</ion-label>
+                <ion-label style="font-weight: 700; color: #1b365d;">Centro de Costo</ion-label>
               </div>
-              <ion-item lines="none" style="--background: #ffffff; border-radius: 8px; margin-top: 5px; border: 1px solid #ddd;">
+              <ion-item lines="none" style="--background: #ffffff; border-radius: 8px; border: 1px solid #ddd;">
                 <ion-select interface="popover" placeholder="Seleccione" formControlName="centroCosto" style="width: 100%;">
                   <ion-select-option value="cocina">Cocina</ion-select-option>
                   <ion-select-option value="bar">Bar</ion-select-option>
@@ -288,104 +101,109 @@
             </div>
           </ion-col>
 
-          <ion-col size="6">
+          <ion-col size="6" style="padding-right: 5px;">
             <div class="input-card small-card">
-              <div class="input-header"><ion-label>Neto ($)</ion-label></div>
-              <ion-item lines="none" style="--background: #ffffff; border-radius: 8px; margin-top: 5px; border: 1px solid #ddd;">
+              <ion-label style="font-weight: 700; font-size: 0.8rem;">NETO ($)</ion-label>
+              <ion-item lines="none" style="--background: #ffffff; border-radius: 8px; border: 1px solid #ddd; margin-top: 5px;">
                 <ion-input type="number" formControlName="valorNeto" (ionInput)="calcularTotales()"></ion-input>
               </ion-item>
             </div>
           </ion-col>
 
-          <ion-col size="6">
+          <ion-col size="6" style="padding-left: 5px;">
             <div class="input-card small-card">
-              <div class="input-header"><ion-label>Flete ($)</ion-label></div>
-              <ion-item lines="none" style="--background: #ffffff; border-radius: 8px; margin-top: 5px; border: 1px solid #ddd;">
+              <ion-label style="font-weight: 700; font-size: 0.8rem;">FLETE ($)</ion-label>
+              <ion-item lines="none" style="--background: #ffffff; border-radius: 8px; border: 1px solid #ddd; margin-top: 5px;">
                 <ion-input type="number" formControlName="valorFlete" (ionInput)="calcularTotales()"></ion-input>
               </ion-item>
             </div>
           </ion-col>
 
-          <ion-col size="6">
-            <div class="input-card small-card">
-              <div class="input-header"><ion-label>IVA (19%)</ion-label></div>
-              <ion-item lines="none" style="--background: #f0f0f0; border-radius: 8px; margin-top: 5px;">
-                <ion-input type="number" formControlName="valorIva" readonly></ion-input>
-              </ion-item>
-            </div>
-          </ion-col>
-
-          <ion-col size="6">
-            <div class="input-card small-card">
-              <div class="input-header"><ion-label>Otros Imp.</ion-label></div>
-              <ion-item lines="none" style="--background: #ffffff; border-radius: 8px; margin-top: 5px; border: 1px solid #ddd;">
-                <ion-input type="number" formControlName="otrosImpuestos" (ionInput)="calcularTotales()"></ion-input>
-              </ion-item>
-            </div>
-          </ion-col>
-
-          <ion-col size="12">
-            <div class="input-card" style="background: #1b365d; margin-top: 10px; border-radius: 12px; padding: 12px;">
-              <div style="display: flex; justify-content: space-between; align-items: center;">
-                <ion-label style="color: white; font-weight: 800;">TOTAL FACTURA</ion-label>
-                <ion-label style="color: #ffffff; font-weight: 800; font-size: 1.4rem;">
-                  $ {{ facturaForm.get('total')?.value | number }}
-                </ion-label>
-              </div>
+          <ion-col size="12" style="margin-top: 15px;">
+            <div style="background: #1b365d; padding: 20px; border-radius: 15px; text-align: center; box-shadow: 0 4px 12px rgba(27, 54, 93, 0.2);">
+              <ion-label style="color: rgba(255,255,255,0.7); font-weight: 600; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 1px;">Total Documento</ion-label>
+              <h1 style="color: white; font-weight: 800; font-size: 2.2rem; margin: 5px 0;">$ {{ facturaForm.get('total')?.value | number }}</h1>
             </div>
           </ion-col>
         </ion-row>
       </ion-grid>
 
-      <div class="ion-padding-top">
-        <ion-button expand="block" style="--background: #1b365d;" shape="round" (click)="guardarFactura()" [disabled]="facturaForm.invalid">
-          <ion-icon slot="start" name="save-outline"></ion-icon>
-          GUARDAR FACTURA
-        </ion-button>
-      </div>
+      <ion-button expand="block" (click)="guardarFactura()" [disabled]="facturaForm.invalid" 
+                  style="--background: #1b365d; margin-top: 25px; font-weight: 700; height: 50px; --border-radius: 12px;">
+        <ion-icon slot="start" name="save-outline"></ion-icon>
+        GUARDAR FACTURA
+      </ion-button>
     </form>
   </div>
 
   <div *ngIf="segmentModel === 'listado'">
-    <div class="existencias-container">
-      <ion-chip color="primary" mode="ios" outline="true" class="ion-margin-bottom">
-        <ion-icon name="calendar"></ion-icon>
-        <ion-label>{{ fechaSeleccionada | date:'dd/MM/yyyy' }}</ion-label>
-      </ion-chip>
-
-      <div class="input-card stock-card ion-margin-bottom" *ngFor="let f of listadoFacturas" 
-           [style.border-left]="'6px solid ' + getColorCentroCosto(f.centroCosto)"
-           style="background: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
-        
-        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
-          <div>
-            <ion-label style="font-size: 1.1rem; font-weight: 800; color: #1b365d; display: block;">{{ f.proveedor }}</ion-label>
-            <small style="color: #666;">RUT: {{ f.rutEmisor }}</small>
-          </div>
-          <ion-badge [style.--background]="getColorCentroCosto(f.centroCosto)" style="color: white; padding: 5px 10px; border-radius: 4px;">
-            {{ f.centroCosto | uppercase }}
-          </ion-badge>
-        </div>
-        
-        <p style="margin: 5px 0; font-size: 0.8rem; color: #888;">Llegada: {{ f.fechaLlegada }}</p>
-
-        <div style="border-top: 1px dashed #ccc; margin-top: 8px; padding-top: 8px; display: flex; justify-content: space-between; align-items: center;">
-          <div style="font-size: 0.75rem; color: #666;">
-            Base+Flete: ${{ (f.valorNeto + f.valorFlete) | number }}<br>
-            IVA: ${{ f.valorIva | number }}
-          </div>
-          <div style="text-align: right;">
-            <small style="color: #999; display: block; font-size: 0.65rem;">TOTAL</small>
-            <strong style="font-size: 1.2rem; color: #1b365d;">${{ f.total | number }}</strong>
-          </div>
+    
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; background: white; padding: 12px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+      <div>
+        <small style="color: #666; font-weight: 700; text-transform: uppercase; font-size: 0.65rem;">Periodo</small>
+        <div style="display: flex; align-items: center; gap: 5px;">
+          <ion-icon name="calendar-outline" color="primary"></ion-icon>
+          <ion-label style="font-weight: 800; color: #1b365d; text-transform: capitalize;">{{ fechaSeleccionada | date:'MMMM yyyy': '': 'es' }}</ion-label>
         </div>
       </div>
-
-      <div *ngIf="listadoFacturas.length === 0" class="ion-text-center ion-padding">
-        <ion-icon name="alert-circle-outline" style="font-size: 48px; color: #ccc;"></ion-icon>
-        <p>No hay facturas registradas en esta fecha.</p>
+      <div style="text-align: right;">
+        <small style="color: #666; font-weight: 700; text-transform: uppercase; font-size: 0.65rem;">Acumulado</small>
+        <h2 style="margin:0; font-weight: 800; color: #2ecc71;">$ {{ calcularTotalMensual() | number }}</h2>
       </div>
     </div>
+
+    <ion-searchbar 
+      [(ngModel)]="textoBusqueda" 
+      placeholder="Buscar por RUT, nombre, valor..." 
+      mode="ios"
+      style="--border-radius: 12px; padding: 0; margin-bottom: 12px;">
+    </ion-searchbar>
+
+    <ion-button (click)="ordenarPorCentroCosto()" fill="clear" size="small" style="--color: #1b365d; font-weight: 700; margin-bottom: 10px;">
+      <ion-icon name="swap-vertical-outline" slot="start"></ion-icon>
+      Agrupar por Centro de Costo
+    </ion-button>
+
+    <div *ngFor="let f of facturasFiltradas" 
+         [style.border-left]="'6px solid ' + getColorCentroCosto(f.centroCosto)"
+         style="background: white; border-radius: 12px; padding: 16px; margin-bottom: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.04);">
+      
+      <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+        <div style="max-width: 75%;">
+          <ion-label style="font-size: 1.1rem; font-weight: 800; color: #1b365d; display: block; line-height: 1.2;">{{ f.proveedor }}</ion-label>
+          <div style="display: flex; align-items: center; gap: 5px; margin-top: 4px;">
+            <ion-icon name="document-text-outline" color="medium" style="font-size: 0.8rem;"></ion-icon>
+            <small style="color: #888; font-weight: 600;">RUT: {{ f.rutEmisor }}</small>
+          </div>
+        </div>
+        <ion-badge [style.--background]="getColorCentroCosto(f.centroCosto)" style="font-size: 0.65rem; padding: 5px 8px; border-radius: 6px;">
+          {{ f.centroCosto | uppercase }}
+        </ion-badge>
+      </div>
+      
+      <div style="margin: 12px 0; display: flex; gap: 15px;">
+        <div style="display: flex; align-items: center; gap: 4px;">
+          <ion-icon name="calendar-clear-outline" style="color: #aaa; font-size: 0.8rem;"></ion-icon>
+          <span style="font-size: 0.75rem; color: #666;">{{ f.fechaLlegada | date:'dd/MM/yyyy' }}</span>
+        </div>
+      </div>
+
+      <div style="border-top: 1px dashed #eee; margin-top: 10px; padding-top: 10px; display: flex; justify-content: space-between; align-items: center;">
+        <div style="font-size: 0.75rem; color: #999;">
+          Neto: ${{ f.valorNeto | number }}
+        </div>
+        <div style="text-align: right;">
+          <small style="display: block; font-size: 0.55rem; color: #aaa; font-weight: 800; text-transform: uppercase;">Total Factura</small>
+          <strong style="font-size: 1.4rem; color: #1b365d; letter-spacing: -0.5px;">${{ f.total | number }}</strong>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="facturasFiltradas.length === 0" class="ion-text-center" style="margin-top: 50px; opacity: 0.5;">
+      <ion-icon name="file-tray-outline" style="font-size: 4rem; color: #1b365d;"></ion-icon>
+      <p style="font-weight: 600;">No se encontraron documentos</p>
+    </div>
+
   </div>
 </ion-content>
 

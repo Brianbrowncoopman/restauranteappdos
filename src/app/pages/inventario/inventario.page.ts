@@ -6,14 +6,15 @@ import {
   IonContent, IonHeader, IonTitle, IonToolbar, IonButtons, IonBackButton, 
   IonDatetime, IonDatetimeButton, IonModal, IonGrid, IonRow, IonCol, 
   IonInput, IonButton, IonIcon, IonFab, IonFabButton, AlertController,
-  IonSegment, IonSegmentButton, IonLabel, IonList, IonItem, IonNote 
+  IonSegment, IonSegmentButton, IonLabel, IonList, IonItem, IonNote,
+  IonSelect, IonSelectOption // Añadidos para el selector de Centro de Costo
 } from '@ionic/angular/standalone';
 import { Database, ref, set, get, push } from '@angular/fire/database';
 import { addIcons } from 'ionicons';
-// Añadido closeOutline aquí
 import { 
   addOutline, trashOutline, saveOutline, listOutline, 
-  createOutline, chevronForwardOutline, closeOutline 
+  createOutline, chevronForwardOutline, closeOutline,
+  chevronDownOutline // Añadido para el icono del select
 } from 'ionicons/icons';
 
 @Component({
@@ -26,7 +27,7 @@ import {
     FooterBrbcComponent, IonButtons, IonBackButton, IonDatetime, 
     IonDatetimeButton, IonModal, IonGrid, IonRow, IonCol, IonInput, 
     IonButton, IonIcon, IonFab, IonFabButton, IonSegment, IonSegmentButton, 
-    IonLabel, IonList, IonItem, IonNote
+    IonLabel, IonList, IonItem, IonNote, IonSelect, IonSelectOption
   ]
 })
 export class InventarioPage implements OnInit {
@@ -40,15 +41,20 @@ export class InventarioPage implements OnInit {
   segmentoActual: string = 'toma';
   fechaActualISO: string = new Date().toISOString();
   
+  // Inicializamos con el campo centroCosto
   items: any[] = [
-    { nombre: '', cantidad: 0, valorUnitario: 0 }
+    { nombre: '', cantidad: 0, valorUnitario: 0, centroCosto: 'cocina' }
   ];
+
+  // Corregida la definición del array (faltaba el = y el tipo)
+  centrosDeCosto: string[] = ['bar', 'administracion', 'cocina', 'aseo', 'descartables'];
+
   historialInventarios: any[] = [];
 
   constructor() {
     addIcons({ 
       addOutline, trashOutline, saveOutline, listOutline, 
-      createOutline, chevronForwardOutline, closeOutline
+      createOutline, chevronForwardOutline, closeOutline, chevronDownOutline
     });
   }
 
@@ -57,14 +63,12 @@ export class InventarioPage implements OnInit {
   }
 
   // --- GESTIÓN DE MODAL DETALLE ---
-
   verDetalle(inv: any) {
     this.invSeleccionado = inv;
     this.isModalDetalleOpen = true;
   }
 
   // --- CARGA DE DATOS ---
-
   async cargarHistorial() {
     const dbRef = ref(this.database, 'inventarios');
     try {
@@ -73,7 +77,6 @@ export class InventarioPage implements OnInit {
         const data = snapshot.val();
         const listaTemporal: any[] = [];
 
-        // Estructura: inventarios -> mesGrupo -> idUnico -> datos
         Object.keys(data).forEach(mes => {
           Object.keys(data[mes]).forEach(idUnico => {
             listaTemporal.push({
@@ -84,7 +87,6 @@ export class InventarioPage implements OnInit {
           });
         });
 
-        // El más reciente arriba
         this.historialInventarios = listaTemporal.sort((a, b) => 
           new Date(b.fechaToma).getTime() - new Date(a.fechaToma).getTime()
         );
@@ -95,7 +97,6 @@ export class InventarioPage implements OnInit {
   }
 
   // --- LÓGICA DE TABLA (TOMA) ---
-  
   clearZero(obj: any, key: string) {
     if (obj[key] === 0) obj[key] = null;
   }
@@ -105,7 +106,7 @@ export class InventarioPage implements OnInit {
   }
 
   agregarFila() {
-    this.items.push({ nombre: '', cantidad: 0, valorUnitario: 0 });
+    this.items.push({ nombre: '', cantidad: 0, valorUnitario: 0, centroCosto: 'cocina' });
   }
 
   eliminarFila(index: number) {
@@ -119,14 +120,21 @@ export class InventarioPage implements OnInit {
   }
 
   // --- GUARDADO EN FIREBASE ---
-
   async guardarInventario() {
     const fecha = new Date(this.fechaActualISO);
     const mesAnio = `${fecha.getFullYear()}-${String(fecha.getMonth() + 1).padStart(2, '0')}`;
-    
-    // Referencia al mes, pero usaremos push para un ID único
     const inventarioMesRef = ref(this.database, `inventarios/${mesAnio}`);
     
+
+    const resumenPorCC = { cocina: 0, bar: 0, administracion: 0, aseo: 0, descartables: 0 };
+    
+    this.items.forEach(item => {
+      const cc = item.centroCosto as keyof typeof resumenPorCC;
+      if (resumenPorCC[cc] !== undefined) {
+        resumenPorCC[cc] += (item.cantidad * item.valorUnitario);
+      }
+    });
+
     try {
       const nuevoInventarioRef = push(inventarioMesRef);
 
@@ -134,7 +142,8 @@ export class InventarioPage implements OnInit {
         fechaToma: this.fechaActualISO,
         ultimaActualizacion: new Date().toISOString(),
         items: this.items,
-        totalNeto: this.totalInventario
+        totalNeto: this.totalInventario,
+        resumenPorCentroCosto: resumenPorCC
       });
 
       const alert = await this.alertCtrl.create({
@@ -144,11 +153,9 @@ export class InventarioPage implements OnInit {
       });
       await alert.present();
 
-      // Resetear formulario y refrescar lista
-      this.items = [{ nombre: '', cantidad: 0, valorUnitario: 0 }];
+      // Resetear formulario con la estructura correcta
+      this.items = [{ nombre: '', cantidad: 0, valorUnitario: 0, centroCosto: 'cocina' }];
       this.cargarHistorial();
-      
-      // Cambiar a la pestaña de historial para ver el resultado
       this.segmentoActual = 'historial';
 
     } catch (error) {

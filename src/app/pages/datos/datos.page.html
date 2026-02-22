@@ -1,0 +1,97 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="light" style="--border-style: none; --background: #f4f1ea;">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text="Volver" style="color: #1b365d;"></ion-back-button>
+    </ion-buttons>
+
+    <ion-title style="font-weight: 800; color: #1b365d; text-transform: uppercase; letter-spacing: 1px;">Comedor</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-datetime-button datetime="datetime-comedor" class="ion-margin-end"></ion-datetime-button>
+      <ion-modal [keepContentsMounted]="true">
+        <ng-template>
+          <ion-datetime id="datetime-comedor" presentation="date" (ionChange)="cambiarFecha($event)"></ion-datetime>
+        </ng-template>
+      </ion-modal>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content>
+  <ion-list lines="inset" class="mantenimiento-list">
+    <ion-list-header>
+      <ion-label color="primary">GESTIÓN DE REGISTROS REALES</ion-label>
+    </ion-list-header>
+
+    <ion-item>
+      <ion-icon name="cash-outline" slot="start" color="primary"></ion-icon>
+      <ion-label>
+        <h2>Ventas</h2>
+        <p>Nodo: /ventas</p>
+      </ion-label>
+      <ion-button slot="end" fill="clear" color="danger" (click)="confirmarBorrado('ventas', 'Ventas')">
+        <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-item>
+
+    <ion-item>
+      <ion-icon name="document-text-outline" slot="start" color="primary"></ion-icon>
+      <ion-label>
+        <h2>Facturas</h2>
+        <p>Nodo: /facturas</p>
+      </ion-label>
+      <ion-button slot="end" fill="clear" color="danger" (click)="confirmarBorrado('facturas', 'Facturas')">
+        <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-item>
+
+    <ion-item>
+      <ion-icon name="clipboard-outline" slot="start" color="primary"></ion-icon>
+      <ion-label>
+        <h2>Inventarios</h2>
+        <p>Nodo: /inventarios</p>
+      </ion-label>
+      <ion-button slot="end" fill="clear" color="danger" (click)="confirmarBorrado('inventarios', 'Inventarios')">
+        <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-item>
+
+    <ion-item>
+      <ion-icon name="thermometer-outline" slot="start" color="primary"></ion-icon>
+      <ion-label>
+        <h2>Temperaturas</h2>
+        <p>Nodo: /registros_temperatura</p>
+      </ion-label>
+      <ion-button slot="end" fill="clear" color="danger" (click)="confirmarBorrado('registros_temperatura', 'Temperaturas')">
+        <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-item>
+
+    <ion-item>
+      <ion-icon name="restaurant-outline" slot="start" color="primary"></ion-icon>
+      <ion-label>
+        <h2>Comedor</h2>
+        <p>Nodo: /comedor</p>
+      </ion-label>
+      <ion-button slot="end" fill="clear" color="danger" (click)="confirmarBorrado('comedor', 'Comedor')">
+        <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-item>
+
+    <ion-item>
+      <ion-icon name="cart-outline" slot="start" color="primary"></ion-icon>
+      <ion-label>
+        <h2>Pedidos</h2>
+        <p>Nodo: /pedidos</p>
+      </ion-label>
+      <ion-button slot="end" fill="clear" color="danger" (click)="confirmarBorrado('pedidos', 'Pedidos')">
+        <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-item>
+
+  </ion-list>
+
+</ion-content>
+
+<app-footer-brbc></app-footer-brbc>

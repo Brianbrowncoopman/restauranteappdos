@@ -1,0 +1,33 @@
+.info-banner {
+  background: #fff4f4;
+  border: 1px solid #ffcdd2;
+  border-radius: 12px;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+  
+  ion-icon {
+    font-size: 24px;
+    color: #e74c3c;
+  }
+  
+  p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #c0392b;
+    font-weight: 500;
+  }
+}
+
+.mantenimiento-list {
+  background: transparent;
+  ion-item {
+    --background: white;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    --border-color: transparent;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  }
+}
