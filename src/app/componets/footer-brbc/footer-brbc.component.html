@@ -1,3 +1,14 @@
-<p>
-  footer-brbc works!
-</p>
+<ion-footer class="ion-no-border">
+  <div class="footer-container">
+    
+    <div class="footer-firma" (click)="enviarWhatsApp()">
+      <span class="label">DESARROLLADO POR</span>
+      <span class="marca">BrianBrownCoopman</span>
+    </div>
+
+    <ion-button fill="clear" size="small" (click)="salir()" class="logout-button">
+      <ion-icon name="log-out-outline" slot="icon-only"></ion-icon>
+    </ion-button>
+
+  </div>
+</ion-footer>

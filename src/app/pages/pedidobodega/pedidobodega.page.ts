@@ -64,30 +64,6 @@ export class PedidoPage {
     }
   }
 
-  /*async guardarPedido() {
-    if (!this.area || this.items.some(i => !i.producto || i.cantidad === null || i.cantidad <= 0)) {
-      alert("Por favor, selecciona el área y completa todos los productos.");
-      return;
-    }
-
-    const fecha = new Date().toLocaleDateString('es-CL').replace(/\//g, '-');
-    const dbRef = ref(this.database, `pedidos/${fecha}/${this.area}`);
-    const nuevoPedidoRef = push(dbRef);
-
-    try {
-      await set(nuevoPedidoRef, {
-        items: this.items,
-        hora: new Date().toLocaleTimeString(),
-        timestamp: Date.now()
-      });
-      
-      this.guardado = true;
-      alert("✅ Pedido guardado y registrado correctamente.");
-    } catch (error) {
-      console.error("Error Firebase:", error);
-      alert("❌ Error al guardar en la base de datos.");
-    }
-  }*/
   async guardarPedido() {
     // 1. Validación exhaustiva
     if (!this.area) {

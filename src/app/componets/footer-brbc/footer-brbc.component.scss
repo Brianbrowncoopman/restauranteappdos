@@ -1,3 +1,46 @@
-ion-content {
-  --padding-bottom: 20px; /* Le da un respiro al contenido antes de llegar al footer */
+ion-footer {
+  background: white;
+  border-top: 1px solid #f0f0f0;
+  padding-bottom: var(--ion-safe-area-bottom, 0); 
+  display: block;
+}
+
+.footer-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 15px;
+  height: 50px;
+}
+
+.footer-firma {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-grow: 1;
+  margin-left: 40px;
+  cursor: pointer; // Indica que es clickable
+  
+  &:active {
+    opacity: 0.6; // Efecto visual al tocar
+  }
+}
+
+.label {
+  color: #aaa;
+  font-size: 0.6rem;
+  letter-spacing: 1px;
+  margin: 0;
+}
+
+.marca {
+  color: #3880ff;
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  margin: 0;
+}
+
+.logout-button {
+  --color: #eb445a;
 }
